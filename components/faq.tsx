@@ -8,7 +8,7 @@ import { FAQS } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 export function Faq() {
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
 
   return (
     <section id="faq" className="relative border-t border-line/[0.06] py-20 sm:py-28">
