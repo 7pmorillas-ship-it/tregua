@@ -18,11 +18,11 @@ export const MODES = [
       "Llega solo con las apps que tú nos pidas + escudo de 3 capas (DNS >3M webs, filtro 1.052 palabras) y peticiones por nota de voz.",
     includes: [
       "Solo las apps que tú elijas (WhatsApp, Gmail, Maps, Spotify, banca…)",
-      "Redes sociales, apuestas, porno y Play Store bloqueados de raíz",
+      "Redes sociales, apuestas, contenido para adultos y Play Store bloqueados de raíz",
       "A los 2 años se deja de pagar: licencia tuya de por vida",
       "Pide cualquier app útil por nota de voz y te la instalamos a distancia",
     ],
-    excludes: ["Lastre infinito", "Redes sociales", "Apuestas y porno", "Play Store"],
+    excludes: ["Lastre infinito", "Redes sociales", "Contenido para adultos", "Play Store"],
   },
   {
     id: "blindado",
@@ -41,7 +41,7 @@ export const MODES = [
       "Actualizaciones silenciosas de WhatsApp, Spotify y bancos",
       "Preparación a medida (3–4 sem.) y 2 años de garantía",
     ],
-    excludes: ["Cuotas mensuales", "Redes sociales", "Apuestas y porno", "Play Store"],
+    excludes: ["Cuotas mensuales", "Redes sociales", "Contenido para adultos", "Play Store"],
   },
   {
     id: "abierto",
@@ -194,7 +194,7 @@ export const COMPARISON = {
     { label: "Google Maps y Fotos", values: ["Sí", "No", "Sí, completos"] },
     { label: "Spotify y Banca / Bizum", values: ["Sí", "No", "Sí"] },
     { label: "Modo Tinta Electrónica", values: ["No", "No", "Sí (Color o B&N)"] },
-    { label: "Redes, apuestas y porno", values: ["Sí (el problema)", "No", "Bloqueo 3 capas (>3M webs)"] },
+    { label: "Redes, apuestas y adultos", values: ["Sí (el problema)", "No", "Bloqueo 3 capas (>3M webs)"] },
     { label: "Búsquedas en Google", values: ["Sin filtro", "No", "Solo Google seguro + filtro"] },
     { label: "Instalar apps nuevas", values: ["Todo", "Nada", "Por nota de voz a distancia"] },
     { label: "Batería real", values: ["1 día", "5-7 días", "3-5 días"] },
@@ -213,7 +213,7 @@ export const FAQS = [
   },
   {
     q: "¿Cómo funciona el bloqueo de redes, apuestas y contenido adulto?",
-    a: "Actúa en 3 capas simultáneas imposibles de desactivar desde el móvil: 1) DNS Privado permanente que bloquea más de 3 millones de dominios (redes sociales, apuestas, porno, citas, proxies y VPNs); 2) Chrome blindado solo con Google SafeSearch estricto (sin incógnito, sin buscadores alternativos ni visores espejo); 3) Filtro en tiempo real de 1.052 palabras explícitas en 6 idiomas.",
+    a: "Actúa en 3 capas simultáneas imposibles de desactivar desde el móvil: 1) DNS Privado permanente que bloquea más de 3 millones de dominios (redes sociales, apuestas, contenido para adultos, citas, proxies y VPNs); 2) Chrome blindado solo con Google SafeSearch estricto (sin incógnito, sin buscadores alternativos ni visores espejo); 3) Filtro en tiempo real de 1.052 términos en 6 idiomas.",
   },
   {
     q: "¿Y si un día necesito una app nueva o actualizar WhatsApp?",
