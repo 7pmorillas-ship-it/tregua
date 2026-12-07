@@ -1,11 +1,5 @@
-import { ArrowDownRight, MessageCircle, Truck } from "lucide-react";
+import { ArrowDownRight, Truck } from "lucide-react";
 import { Phone3DShowcase } from "@/components/phone-3d-showcase";
-
-const STATS = [
-  { value: "−3 h 12 min", label: "de pantalla al día" },
-  { value: "3–5 días", label: "de batería real" },
-  { value: "0", label: "apps adictivas" },
-];
 
 export function Hero() {
   return (
@@ -13,10 +7,10 @@ export function Hero() {
       <div className="shell">
         <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-muted">
           <span className="h-1 w-1 rounded-full bg-accent" />
-          TELÉFONO DETOX · COMERCIALIZADO DESDE ESPAÑA
+          TELÉFONO DETOX · ESPAÑA
         </div>
 
-        <h1 className="mt-6 animate-fade-up text-balance text-[40px] font-semibold leading-[0.98] tracking-tightest sm:text-[54px] lg:text-[70px] xl:text-[80px]">
+        <h1 className="mt-6 animate-fade-up text-balance text-[42px] font-semibold leading-[0.98] tracking-tightest sm:text-[56px] lg:text-[72px] xl:text-[82px]">
           Recupera tu
           <br />
           tiempo<span className="text-accent">.</span>
@@ -25,20 +19,19 @@ export function Hero() {
         <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[1fr_0.92fr] lg:items-center lg:gap-8">
           <div>
             <p
-              className="max-w-md animate-fade-up text-pretty text-[15px] leading-relaxed text-muted sm:text-base"
+              className="max-w-md animate-fade-up text-pretty text-[15.5px] leading-relaxed text-muted sm:text-[17px]"
               style={{ animationDelay: "90ms" }}
             >
-              Hay una vida entera fuera del scroll. TREGUA te deja estar localizable, escuchar música,
-              llegar a cualquier sitio y pagar lo que necesites, sin llevarte internet entero en el bolsillo.{" "}
+              WhatsApp, Maps, Spotify y banca. Sin redes sociales, sin apuestas y sin distracciones.{" "}
               <span className="text-fg">Un móvil que te devuelve la atención.</span>
             </p>
 
             <div
-              className="mt-7 flex animate-fade-up flex-col gap-3 sm:flex-row sm:items-center"
+              className="mt-8 flex animate-fade-up flex-col gap-3 sm:flex-row sm:items-center"
               style={{ animationDelay: "150ms" }}
             >
               <a href="#comprar" className="btn-primary group">
-                Reservar desde 129 €
+                Ver planes desde 129 €
                 <ArrowDownRight
                   size={16}
                   className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
@@ -49,23 +42,12 @@ export function Hero() {
               </a>
             </div>
 
-            <a href="https://wa.me/34600123456?text=Hola%20TREGUA%2C%20quiero%20saber%20si%20pod%C3%A9is%20a%C3%B1adir%20una%20app" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-accent">
-              <MessageCircle size={14} /> ¿Necesitas otra app? Escríbenos y lo vemos juntos ↗
-            </a>
-
-            <p
-              className="mt-4 animate-fade-up font-mono text-[10px] uppercase tracking-[0.14em] text-accent"
-              style={{ animationDelay: "180ms" }}
-            >
-              129 € + 1,50 €/mes (máx. 2 años, luego gratis) · o 169 € pago único
-            </p>
-
             <p
               className="mt-6 flex animate-fade-up items-center gap-2 font-mono text-[10px] tracking-[0.06em] text-muted"
               style={{ animationDelay: "210ms" }}
             >
               <Truck size={12} className="text-muted/70" />
-              Preparación a medida y envío en 3–4 semanas · Llega listo para tu SIM
+              Envío en 3–4 semanas · O blinda tu propio Android hoy mismo
             </p>
           </div>
 

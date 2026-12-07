@@ -6,47 +6,41 @@ import { publicPath } from "@/lib/photos";
 const VIDEOS = [
   {
     id: "uso",
-    kicker: "01 · USO DIARIO REAL",
+    kicker: "01 · USO DIARIO",
     title: "Así se siente usarlo",
-    desc: "Inicio minimalista en modo Tinta Electrónica solo con tus apps elegidas, navegación limpia y ajustes sencillos.",
+    desc: "Modo Tinta Electrónica, solo tus apps elegidas y cero ruido.",
     src: publicPath("/screens/demo-t1.mp4"),
-    badges: ["Tinta Electrónica", "Solo tus apps", "Cero distracciones"],
   },
   {
     id: "bloqueo",
-    kicker: "02 · PRUEBA REAL DE BLOQUEO",
-    title: "Escribimos instagram.com, bet365.es y xxx",
-    desc: "Grabado en directo en el teléfono: tanto redes sociales como apuestas o contenido para adultos quedan bloqueados al instante.",
+    kicker: "02 · BLOQUEO EN DIRECTO",
+    title: "Instagram, apuestas y adultos",
+    desc: "Grabado en el propio teléfono: bloqueado al instante.",
     src: publicPath("/screens/demo-bloqueo.mp4"),
-    badges: ["Instagram bloqueado", "Bet365 bloqueado", "Contenido adulto bloqueado"],
   },
 ];
 
 export function VideoPlaceholder() {
   return (
-    <section id="video" className="shell scroll-mt-24 py-16 sm:py-24">
+    <section id="video" className="shell scroll-mt-24 py-14 sm:py-20">
       <Reveal>
-        <div className="overflow-hidden rounded-[26px] border border-line/10 bg-[#191817] p-6 text-[#fff8ef] sm:p-10 lg:p-12">
-          <div className="mb-10 max-w-[54ch]">
+        <div className="overflow-hidden rounded-[26px] border border-line/10 bg-[#191817] p-6 text-[#fff8ef] sm:p-10">
+          <div className="mb-8 max-w-[46ch]">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-              [ VÍDEOS REALES GRABADOS DEL DISPOSITIVO ]
+              [ VÍDEOS REALES ]
             </p>
-            <h2 className="mt-3 text-[clamp(28px,4.2vw,46px)] font-medium leading-[1] tracking-[-0.03em]">
+            <h2 className="mt-2.5 text-[clamp(26px,4vw,42px)] font-medium leading-[1.02] tracking-[-0.03em]">
               Míralo funcionar. Y míralo bloquear.
             </h2>
-            <p className="mt-3 text-[14px] leading-relaxed text-white/65">
-              Dos grabaciones reales sacadas directamente de la pantalla del T1: el día a día
-              sin distracciones y el intento real de entrar en Instagram, apuestas y búsquedas explícitas.
-            </p>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-2">
             {VIDEOS.map((v) => (
               <div
                 key={v.id}
-                className="grid items-center gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:grid-cols-[190px_1fr]"
+                className="grid items-center gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:grid-cols-[184px_1fr]"
               >
-                <div className="mx-auto w-[184px]">
+                <div className="mx-auto w-[180px]">
                   <div className="rounded-[22px] border-[4px] border-[#2d3139] bg-[#0e1014] p-1.5 shadow-2xl">
                     <div className="mx-auto mb-1.5 h-1 w-8 rounded-full bg-white/15" />
                     <div className="overflow-hidden rounded-[13px] bg-[#F4F2EA]">
@@ -68,22 +62,12 @@ export function VideoPlaceholder() {
                   <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-accent">
                     {v.kicker}
                   </p>
-                  <h3 className="mt-2 text-[20px] font-medium leading-tight tracking-tight">
+                  <h3 className="mt-2 text-[19px] font-medium leading-tight tracking-tight">
                     {v.title}
                   </h3>
-                  <p className="mt-2.5 text-[13px] leading-relaxed text-white/65">
+                  <p className="mt-2 text-[13px] leading-relaxed text-white/65">
                     {v.desc}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {v.badges.map((b) => (
-                      <span
-                        key={b}
-                        className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 font-mono text-[9.5px] text-white/80"
-                      >
-                        {b}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </div>
             ))}

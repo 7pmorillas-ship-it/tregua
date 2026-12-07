@@ -22,18 +22,15 @@ type Status = "idle" | "loading" | "demo" | "error";
 
 export function Configurator() {
   const [mode, setMode] = useState<ModeId>("blindado_mensual");
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [detailId, setDetailId] = useState<ModeId | null>(null);
   const [showBox, setShowBox] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const selected = MODES.find((m) => m.id === mode) ?? MODES[0];
+  const detailMode = detailId ? MODES.find((m) => m.id === detailId) ?? null : null;
   const isSoftwareOnly = mode === "solo_software";
   const shippingCost = isSoftwareOnly ? 0 : 4.9;
   const totalFormatted = (selected.price + shippingCost).toFixed(2).replace(".", ",");
-
-  function toggleExpanded(id: string) {
-    setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
-  }
 
   async function checkout() {
     setStatus("loading");
@@ -95,7 +92,6 @@ export function Configurator() {
             <div role="radiogroup" aria-label="Modo de configuración" className="grid gap-3 sm:grid-cols-2">
               {MODES.map((m) => {
                 const active = m.id === mode;
-                const isOpen = !!expanded[m.id];
                 return (
                   <div
                     key={m.id}
@@ -136,100 +132,42 @@ export function Configurator() {
                         </span>
                       </div>
 
-                      <div className="mt-3.5 flex items-baseline gap-2">
-                        <span className="font-mono text-[24px] tracking-tight text-fg">
+                      <div className="mt-4 flex items-baseline gap-2">
+                        <span className="font-mono text-[26px] tracking-tight text-fg">
                           {String(m.price).replace(".", ",")} €
                         </span>
                         <span className="font-mono text-[11px] text-accent">{m.priceSuffix}</span>
                       </div>
-
-                      <p className="mt-2 text-[12px] leading-relaxed text-muted">{m.pitch}</p>
                     </div>
 
-                    <div className="mt-4">
+                    <div className="mt-5">
                       <button
                         type="button"
-                        aria-expanded={isOpen}
                         onClick={(e) => {
                           e.stopPropagation();
-                          toggleExpanded(m.id);
+                          setDetailId(m.id);
                         }}
-                        className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[10px] tracking-[0.06em] transition-colors",
-                          isOpen
-                            ? "border-accent/50 bg-accent/10 text-accent"
-                            : "border-line/15 bg-line/[0.03] text-fg/75 hover:border-line/30 hover:text-fg",
-                        )}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line/15 bg-line/[0.03] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.06em] text-fg/80 transition-colors hover:border-accent/50 hover:text-accent"
                       >
-                        {isOpen ? "Ocultar detalles" : "Ver qué incluye"}
-                        <ChevronDown
-                          size={12}
-                          className={cn("transition-transform duration-200", isOpen && "rotate-180")}
-                        />
+                        Ver detalles +
                       </button>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen ? (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                            className="overflow-hidden"
-                          >
-                            <div className="mt-3.5 border-t border-line/[0.08] pt-3.5">
-                              <p className="text-[11px] leading-snug text-muted/85">{m.license}</p>
-
-                              <ul className="mt-3 space-y-1.5">
-                                {m.includes.map((inc) => (
-                                  <li key={inc} className="flex gap-2 text-[11.5px] leading-snug text-fg/80">
-                                    <Check size={12} className="mt-0.5 shrink-0 text-signal" />
-                                    {inc}
-                                  </li>
-                                ))}
-                              </ul>
-
-                              <div className="mt-3 border-t border-line/[0.07] pt-2.5">
-                                <div className="flex flex-wrap gap-x-3 gap-y-1">
-                                  {m.excludes.map((exc) => (
-                                    <span
-                                      key={exc}
-                                      className="inline-flex items-center gap-1 font-mono text-[9px] text-muted/65"
-                                    >
-                                      <X size={9} className="text-accent/65" />
-                                      {exc}
-                                    </span>
-                                  ))}
-                                </div>
-                              </div>
-                            </div>
-                          </motion.div>
-                        ) : null}
-                      </AnimatePresence>
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              {[
-                { icon: Truck, title: "Envío +4,90 € (3–4 sem.)", body: "Solo software: hoy en 10 min." },
-                { icon: ShieldCheck, title: "2 años de garantía", body: "Y 30 días para devolverlo." },
-                { icon: Check, title: "Mín. 1 año en mensuales", body: "Plan Café: gratis a los 2 años." },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="flex items-start gap-2.5 rounded-xl border border-line/[0.07] bg-card px-3.5 py-3"
-                >
-                  <item.icon size={13} className="mt-0.5 shrink-0 text-muted/70" />
-                  <div>
-                    <div className="text-[12px] font-medium text-fg/85">{item.title}</div>
-                    <div className="mt-0.5 text-[10.5px] leading-snug text-muted">{item.body}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <Truck size={11} /> Envío +4,90 € (3–4 sem.)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck size={11} /> 2 años garantía · 30 días devolución
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check size={11} /> Mensuales: mín. 1 año
+              </span>
+            </p>
           </Reveal>
 
           {/* Resumen */}
@@ -364,6 +302,97 @@ export function Configurator() {
           </Reveal>
         </div>
       </div>
+
+      {/* Modal de detalles del plan */}
+      <AnimatePresence>
+        {detailMode ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setDetailId(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={detailMode.name}
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md overflow-hidden rounded-2xl border border-line/15 bg-card p-6 shadow-2xl"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="mono-label text-accent">{detailMode.tag}</div>
+                  <h3 className="mt-1 text-[20px] font-medium tracking-tight text-fg">
+                    {detailMode.name}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDetailId(null)}
+                  aria-label="Cerrar detalles"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-line/15 text-muted transition-colors hover:border-line/30 hover:text-fg"
+                >
+                  <X size={15} />
+                </button>
+              </div>
+
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="font-mono text-[28px] tracking-tight text-fg">
+                  {String(detailMode.price).replace(".", ",")} €
+                </span>
+                <span className="font-mono text-[11.5px] text-accent">{detailMode.priceSuffix}</span>
+              </div>
+
+              <p className="mt-3 text-[13px] leading-relaxed text-fg/80">{detailMode.pitch}</p>
+              <p className="mt-2 rounded-xl border border-line/[0.08] bg-line/[0.03] px-3.5 py-2.5 text-[11.5px] leading-snug text-muted">
+                {detailMode.license}
+              </p>
+
+              <ul className="mt-4 space-y-2">
+                {detailMode.includes.map((inc) => (
+                  <li key={inc} className="flex gap-2.5 text-[12.5px] leading-snug text-fg/85">
+                    <Check size={14} className="mt-0.5 shrink-0 text-signal" />
+                    {inc}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-4 border-t border-line/[0.08] pt-3.5">
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5">
+                  {detailMode.excludes.map((exc) => (
+                    <span
+                      key={exc}
+                      className="inline-flex items-center gap-1 font-mono text-[9.5px] text-muted/70"
+                    >
+                      <X size={10} className="text-accent/70" />
+                      {exc}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-6 flex gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode(detailMode.id);
+                    setStatus("idle");
+                    setDetailId(null);
+                  }}
+                  className="btn-primary flex-1 justify-center"
+                >
+                  Elegir este plan
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </section>
   );
 }

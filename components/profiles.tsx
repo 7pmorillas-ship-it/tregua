@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Accessibility, BatteryCharging, Check, Users, type LucideIcon } from "lucide-react";
+import { Accessibility, BatteryCharging, Check, ChevronDown, Users, type LucideIcon } from "lucide-react";
 import { Reveal, SectionHeading } from "@/components/reveal";
 import { PROFILES } from "@/lib/content";
 import { publicPath } from "@/lib/photos";
@@ -31,6 +31,7 @@ const PROFILE_IMAGES: Record<string, { src: string; alt: string }> = {
 
 export function Profiles() {
   const [active, setActive] = useState(0);
+  const [showMore, setShowMore] = useState(false);
   const profile = PROFILES[active];
   const Icon = ICONS[profile.icon] ?? Users;
 
@@ -64,7 +65,10 @@ export function Profiles() {
                 key={p.id}
                 role="tab"
                 aria-selected={i === active}
-                onClick={() => setActive(i)}
+                onClick={() => {
+                  setActive(i);
+                  setShowMore(false);
+                }}
                 className={cn(
                   "relative shrink-0 rounded-full border px-4 py-2.5 text-left transition-colors",
                   i === active
@@ -103,7 +107,7 @@ export function Profiles() {
                   aria-hidden
                   className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,77,0,0.08),transparent_65%)]"
                 />
-                <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+                <div className="grid items-center gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
                   <div>
                     <div className="flex items-center gap-3">
                       <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-line/10 bg-line/[0.03] text-accent">
@@ -115,21 +119,57 @@ export function Profiles() {
                       </div>
                     </div>
 
-                    <p className="mt-5 text-[17px] font-medium leading-snug tracking-tight text-fg sm:text-lg">
+                    <p className="mt-5 text-[17px] font-medium leading-snug tracking-tight text-fg sm:text-[19px]">
                       {profile.subtitle}
                     </p>
-                    <p className="mt-3 max-w-lg text-pretty text-[14px] leading-relaxed text-muted">
-                      {profile.body}
-                    </p>
 
-                    <div className="mt-6 inline-flex items-center gap-2 rounded-lg border border-accent/25 bg-accent/[0.06] px-3 py-2">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-accent">
-                        {profile.stat}
-                      </span>
+                    <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setShowMore((prev) => !prev)}
+                        aria-expanded={showMore}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line/15 bg-line/[0.03] px-3.5 py-2 font-mono text-[10px] tracking-[0.06em] text-fg/80 transition-colors hover:border-accent/50 hover:text-accent"
+                      >
+                        {showMore ? "Ocultar detalles" : "Ver en la práctica"}
+                        <ChevronDown
+                          size={12}
+                          className={cn("transition-transform duration-200", showMore && "rotate-180")}
+                        />
+                      </button>
+                      <a
+                        href="#comprar"
+                        className="inline-flex items-center rounded-full border border-accent/40 bg-accent/10 px-3.5 py-2 font-mono text-[10px] tracking-[0.06em] text-accent transition-colors hover:bg-accent hover:text-[#0A0A0B]"
+                      >
+                        Ver plan recomendado →
+                      </a>
                     </div>
+
+                    <AnimatePresence initial={false}>
+                      {showMore ? (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="mt-5 border-t border-line/[0.08] pt-4">
+                            <p className="text-[13.5px] leading-relaxed text-muted">{profile.body}</p>
+                            <ul className="mt-3.5 space-y-2">
+                              {profile.bullets.map((bullet) => (
+                                <li key={bullet} className="flex gap-2.5 text-[12.5px] leading-relaxed text-fg/80">
+                                  <Check size={13} className="mt-0.5 shrink-0 text-signal" />
+                                  {bullet}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </motion.div>
+                      ) : null}
+                    </AnimatePresence>
                   </div>
 
-                  <div className="space-y-4">
+                  <div>
                     {PROFILE_IMAGES[profile.id] ? (
                       <figure className="overflow-hidden rounded-xl border border-line/[0.07] bg-line/[0.025]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -137,30 +177,10 @@ export function Profiles() {
                           src={PROFILE_IMAGES[profile.id].src}
                           alt={PROFILE_IMAGES[profile.id].alt}
                           loading="lazy"
-                          className="h-36 w-full object-cover sm:h-44"
+                          className="h-48 w-full object-cover sm:h-56"
                         />
-                        <figcaption className="px-4 py-2.5 text-[11px] text-muted">
-                          Un primer móvil para estar conectado sin estar enganchado.
-                        </figcaption>
                       </figure>
                     ) : null}
-                    <div className="rounded-xl border border-line/[0.07] bg-line/[0.025] p-4 sm:p-5">
-                      <div className="mono-label mb-3">EN LA PRÁCTICA</div>
-                    <ul className="space-y-2.5">
-                      {profile.bullets.map((bullet) => (
-                        <li key={bullet} className="flex gap-2.5 text-[12.5px] leading-relaxed text-fg/75">
-                          <Check size={13} className="mt-0.5 shrink-0 text-signal" />
-                          {bullet}
-                        </li>
-                      ))}
-                    </ul>
-                    <a
-                      href="#comprar"
-                      className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-line/15 py-2.5 text-[12px] font-medium text-fg transition-colors hover:border-accent/50 hover:text-accent"
-                    >
-                      Ver configuración recomendada
-                    </a>
-                    </div>
                   </div>
                 </div>
               </motion.div>
