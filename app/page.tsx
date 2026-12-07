@@ -23,8 +23,8 @@ const jsonLd = {
   category: "Teléfonos móviles",
   offers: {
     "@type": "AggregateOffer",
-    lowPrice: "134.00",
-    highPrice: "144.00",
+    lowPrice: "129.00",
+    highPrice: "139.00",
     priceCurrency: "EUR",
     offerCount: "2",
     availability: "https://schema.org/InStock",

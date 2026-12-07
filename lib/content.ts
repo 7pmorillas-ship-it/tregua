@@ -1,5 +1,5 @@
-export const PRICE = 144;
-export const PRICE_OPEN = 134;
+export const PRICE = 139;
+export const PRICE_OPEN = 129;
 
 export const MODES = [
   {

@@ -1,6 +1,5 @@
 import { ArrowDownRight, MessageCircle, Truck } from "lucide-react";
-import { RealPhoto } from "@/components/photo";
-import { publicPath } from "@/lib/photos";
+import { Phone3DShowcase } from "@/components/phone-3d-showcase";
 
 const STATS = [
   { value: "−3 h 12 min", label: "de pantalla al día" },
@@ -39,14 +38,14 @@ export function Hero() {
               style={{ animationDelay: "150ms" }}
             >
               <a href="#comprar" className="btn-primary group">
-                Comprar desde 134 €
+                Comprar desde 129 €
                 <ArrowDownRight
                   size={16}
                   className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                 />
               </a>
               <a href="#galeria" className="btn-ghost">
-                Ver cómo es
+                Ver cómo es por dentro
               </a>
             </div>
 
@@ -58,7 +57,7 @@ export function Hero() {
               className="mt-4 animate-fade-up font-mono text-[10px] uppercase tracking-[0.14em] text-accent"
               style={{ animationDelay: "180ms" }}
             >
-              Pago único · 134 € sin bloqueo, 144 € blindado
+              Pago único · 0 €/mes · 129 € abierto, 139 € blindado
             </p>
 
             <p
@@ -70,26 +69,9 @@ export function Hero() {
             </p>
           </div>
 
-          {/* Dispositivo */}
-          <div className="relative mx-auto w-full max-w-[400px] lg:justify-self-end">
-            <div className="relative mx-auto w-[260px] animate-fade-up sm:w-[292px]">
-              <RealPhoto
-                name="hero"
-                fallback={
-                  <div className="rounded-[28px] border-[6px] border-[#1f242b] bg-[#14171c] p-2 shadow-2xl">
-                    <div className="mx-auto mb-2 h-1 w-12 rounded-full bg-white/15" />
-                    <div className="overflow-hidden rounded-[18px] bg-[#F4F2EA]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={publicPath("/screens/home-eink.png")}
-                        alt="Captura real del inicio minimalista en modo Tinta Electrónica"
-                        className="block w-full h-auto"
-                      />
-                    </div>
-                  </div>
-                }
-              />
-            </div>
+          {/* Dispositivo 3D interactivo con capturas reales */}
+          <div className="relative mx-auto w-full max-w-[400px] lg:justify-self-end animate-fade-up">
+            <Phone3DShowcase initialScreen={0} showControls />
           </div>
         </div>
       </div>
