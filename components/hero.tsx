@@ -44,8 +44,8 @@ export function Hero() {
                   className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                 />
               </a>
-              <a href="#galeria" className="btn-ghost">
-                Ver cómo es por dentro
+              <a href="#video" className="btn-ghost">
+                Ver vídeos reales
               </a>
             </div>
 

@@ -1,7 +1,5 @@
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
-import { Gallery } from "@/components/gallery";
-import { Philosophy } from "@/components/philosophy";
 import { AppChecker } from "@/components/app-checker";
 import { Life } from "@/components/life";
 import { Profiles } from "@/components/profiles";
@@ -10,7 +8,6 @@ import { Configurator } from "@/components/configurator";
 import { Faq } from "@/components/faq";
 import { Footer } from "@/components/footer";
 import { StickyBuy } from "@/components/sticky-buy";
-import { ContactCta } from "@/components/contact-cta";
 import { VideoPlaceholder } from "@/components/video-placeholder";
 
 const jsonLd = {
@@ -51,14 +48,11 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Life />
-        <Philosophy />
-        <Gallery />
         <VideoPlaceholder />
-        <div className="shell pb-4">
+        <Life />
+        <div className="shell pb-8">
           <AppChecker />
         </div>
-        <ContactCta />
         <Profiles />
         <Specs />
         <Configurator />

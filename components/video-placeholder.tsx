@@ -15,10 +15,10 @@ const VIDEOS = [
   {
     id: "bloqueo",
     kicker: "02 · PRUEBA REAL DE BLOQUEO",
-    title: "Intentamos entrar en Instagram y Bet365",
-    desc: "Al intentar abrir Instagram, casas de apuestas o búsquedas +18 en Chrome, el bloqueo de 3 capas lo frena al instante.",
+    title: "Escribimos instagram.com, bet365.es y xxx",
+    desc: "Grabado en directo escribiendo en la barra de Chrome: tanto redes sociales como apuestas o búsquedas adultas quedan bloqueadas al instante.",
     src: publicPath("/screens/demo-bloqueo.mp4"),
-    badges: ["Instagram bloqueado", "Apuestas bloqueadas", "Filtro 1.052 palabras"],
+    badges: ["Instagram bloqueado", "Bet365 bloqueado", "Filtro 1.052 palabras"],
   },
 ];
 
