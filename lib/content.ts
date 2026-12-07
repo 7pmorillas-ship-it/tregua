@@ -15,14 +15,14 @@ export const MODES = [
     license:
       "Mín. 12 meses de permanencia, máx. 24 meses: a los 2 años dejas de pagar y es tuyo para siempre (0 €/mes). Envío +4,90 €.",
     pitch:
-      "Llega solo con las apps que tú nos pidas + escudo de 3 capas (DNS >3M webs, filtro 1.052 palabras) y peticiones por nota de voz.",
+      "Llega solo con las apps que tú nos pidas, protección total integrada y peticiones de nuevas apps por nota de voz.",
     includes: [
       "Solo las apps que tú elijas (WhatsApp, Gmail, Maps, Spotify, banca…)",
-      "Redes sociales, apuestas, contenido para adultos y Play Store bloqueados de raíz",
-      "A los 2 años se deja de pagar: licencia tuya de por vida",
-      "Pide cualquier app útil por nota de voz y te la instalamos a distancia",
+      "Redes sociales, apuestas y contenido para adultos bloqueados de raíz",
+      "A los 2 años se deja de pagar: tuyo de por vida",
+      "Pide cualquier app útil por nota de voz y te la enviamos a distancia",
     ],
-    excludes: ["Lastre infinito", "Redes sociales", "Contenido para adultos", "Play Store"],
+    excludes: ["Lastre infinito", "Redes sociales", "Contenido para adultos", "Distracciones"],
   },
   {
     id: "blindado",
@@ -32,16 +32,16 @@ export const MODES = [
     price: PRICE,
     priceSuffix: "pago único",
     license:
-      "129 € el móvil + 40 € licencia perpetua del software. Pagas una sola vez y te olvidas de cuotas desde el primer día. Envío +4,90 €.",
+      "129 € el móvil + 40 € licencia perpetua. Pagas una sola vez y te olvidas de cuotas desde el primer día. Envío +4,90 €.",
     pitch:
-      "Exactamente el mismo blindaje total en 3 capas, solo con las apps que nos pidas, actualizaciones silenciosas y soporte de por vida.",
+      "Exactamente la misma protección integrada, solo con las apps que nos pidas, actualizaciones automáticas y soporte de por vida.",
     includes: [
       "Llega limpio solo con tus apps elegidas + solicitudes por voz",
-      "Licencia de software blindado de por vida incluida",
-      "Actualizaciones silenciosas de WhatsApp, Spotify y bancos",
+      "Protección permanente de por vida incluida",
+      "Actualizaciones automáticas de tus apps esenciales",
       "Preparación a medida (3–4 sem.) y 2 años de garantía",
     ],
-    excludes: ["Cuotas mensuales", "Redes sociales", "Contenido para adultos", "Play Store"],
+    excludes: ["Cuotas mensuales", "Redes sociales", "Contenido para adultos", "Distracciones"],
   },
   {
     id: "abierto",
@@ -51,16 +51,16 @@ export const MODES = [
     price: PRICE_OPEN,
     priceSuffix: "pago único",
     license:
-      "Móvil normal en tamaño bolsillo (118 g). Si algún día quieres activar el software blindado, lo encendemos a distancia. Envío +4,90 €.",
+      "Móvil normal en tamaño bolsillo (118 g). Si algún día quieres activar el modo blindado, lo encendemos a distancia. Envío +4,90 €.",
     pitch:
-      "Incluso sin software bloqueador, su pantalla compacta de 2,8\" y sus teclas físicas reducen de forma natural tus horas de pantalla y cabe en cualquier bolsillo.",
+      "Incluso sin bloqueo, su pantalla compacta de 2,8\" y sus teclas físicas reducen de forma natural tus horas de pantalla y cabe en cualquier bolsillo.",
     includes: [
-      "Tamaño ultra-compacto (118 g): comodísimo de llevar y cero ladrillo",
-      "Android 14 normal con teclas físicas T9, táctil o dictado por voz",
-      "Funciona libre (Play Store y apps) pero disuade el scroll infinito",
-      "Actualizable a Modo Blindado en remoto si algún día lo quieres",
+      "Tamaño ultra-compacto (118 g): comodísimo de llevar",
+      "Teclas físicas retroiluminadas, táctil o dictado por voz",
+      "Funciona como móvil libre pero disuade el scroll infinito",
+      "Activable a Modo Blindado en remoto si cambias de idea",
     ],
-    excludes: ["Bloqueo de redes (desactivado)", "Filtro DNS (desactivado)"],
+    excludes: ["Bloqueo (desactivado)", "Filtros (desactivados)"],
   },
   {
     id: "solo_software",
@@ -70,14 +70,14 @@ export const MODES = [
     price: PRICE_SOFTWARE_ONLY,
     priceSuffix: "/mes",
     license:
-      "Configuración incluida (en 10 min por videollamada o presencial). Permanencia mínima de 12 meses. Sin comprar móvil ni esperar envíos.",
+      "Configuración incluida en 10 min (videollamada o presencial). Permanencia mínima de 12 meses. Sin comprar móvil ni esperar envíos.",
     pitch:
-      "Instalamos nuestro sistema blindado Device Owner en cualquier Android que ya tengas en casa: bloqueo profesional a nivel de sistema, imposible de desactivar desde el móvil.",
+      "Convertimos cualquier Android que ya tengas en casa en un teléfono seguro y minimalista, imposible de desactivar desde el propio móvil.",
     includes: [
-      "Mismo bloqueo de 3 capas (DNS >3M webs + Chrome + 1.052 palabras)",
-      "Imposible de burlar (sin modo seguro, sin usuario invitado, sin APKs)",
-      "Launcher minimalista en Modo Tinta Electrónica incluido",
-      "Ideal para padres o para reutilizar un Android que ya tengas",
+      "Redes sociales, apuestas y contenido para adultos bloqueados",
+      "Interfaz minimalista en Modo Tinta Electrónica incluida",
+      "Imposible de desactivar ni desinstalar desde el teléfono",
+      "Ideal para padres o para reutilizar un móvil que ya tengas",
     ],
     excludes: ["0 € de alta", "Sin esperar envío", "Redes y apuestas", "Contenido adulto"],
   },
@@ -113,9 +113,9 @@ export const PROFILES = [
     subtitle: "El primer móvil que no da miedo.",
     body: "Localizable por WhatsApp y llamadas, sin redes sociales, sin apuestas ni contenido para adultos. Bloqueo de sistema imposible de desactivar.",
     bullets: [
-      "Bloqueo Device Owner imposible de desinstalar",
+      "Protección integrada imposible de desinstalar",
       "WhatsApp, llamadas y ubicación activa",
-      "Sin Play Store ni instalación de APKs",
+      "Sin tiendas ni apps fuera de tu lista",
     ],
     stat: "0 apps adictivas",
     icon: "users",
@@ -174,11 +174,11 @@ export const STATS_FOOTNOTE =
 export const SPECS = [
   { label: "Pantalla", value: 'IPS 2.8" táctil · 480 × 640', note: "Modo Tinta Electrónica Color / B&N" },
   { label: "Teclado", value: "T9 físico retroiluminado", note: "T9, táctil o dictado por voz" },
-  { label: "Sistema", value: "Android 14 · MDM Device Owner", note: "Launcher minimalista Niagara" },
-  { label: "Seguridad", value: "3 capas: DNS >3M + Chrome + Filtro", note: "1.052 términos en 6 idiomas" },
-  { label: "Red", value: "4G LTE · Dual SIM · Wi-Fi", note: "Nano-SIM libre" },
-  { label: "Batería", value: "1.800 mAh extraíble", note: "Optimizada (3-5 días uso ligero)" },
-  { label: "Carga y fotos", value: "USB-C (fotos al PC sí, ADB no)", note: "Cable incluido" },
+  { label: "Sistema", value: "Interfaz minimalista TREGUA", note: "Protección integrada de fábrica" },
+  { label: "Seguridad", value: "Bloqueo total de distracciones", note: "Redes, apuestas y adultos fuera" },
+  { label: "Red", value: "4G LTE · Dual SIM · Wi-Fi", note: "Libre para cualquier operador" },
+  { label: "Batería", value: "1.800 mAh extraíble", note: "3–5 días en uso ligero" },
+  { label: "Conexión", value: "USB-C (carga y copia de fotos)", note: "Cable incluido" },
   { label: "Cámara", value: "2 MP trasera con flash", note: "Compatible con Google Fotos" },
   { label: "Memoria", value: "3 GB RAM · 32 GB + microSD", note: "Hasta 128 GB" },
   { label: "Extras", value: "Jack 3,5 mm · Bluetooth · GPS", note: "Manos libres y Modo Descanso" },
@@ -191,46 +191,42 @@ export const COMPARISON = {
     { label: "Google Maps y Fotos", values: ["Sí", "No", "Sí, completos"] },
     { label: "Spotify y Banca / Bizum", values: ["Sí", "No", "Sí"] },
     { label: "Modo Tinta Electrónica", values: ["No", "No", "Sí (Color o B&N)"] },
-    { label: "Redes, apuestas y adultos", values: ["Sí (el problema)", "No", "Bloqueo 3 capas (>3M webs)"] },
-    { label: "Búsquedas en Google", values: ["Sin filtro", "No", "Solo Google seguro + filtro"] },
+    { label: "Redes, apuestas y adultos", values: ["Sí (el problema)", "No", "Bloqueados de raíz"] },
+    { label: "Búsquedas en internet", values: ["Sin filtro", "No", "Solo búsquedas seguras"] },
     { label: "Instalar apps nuevas", values: ["Todo", "Nada", "Por nota de voz a distancia"] },
     { label: "Batería real", values: ["1 día", "5-7 días", "3-5 días"] },
-    { label: "Se puede saltar el bloqueo", values: ["—", "—", "No, es Device Owner"] },
+    { label: "Se puede saltar el bloqueo", values: ["—", "—", "No, viene integrado"] },
   ],
 };
 
 export const FAQS = [
   {
     q: "¿Funciona WhatsApp, Gmail y Google Fotos?",
-    a: "Sí. WhatsApp funciona al 100% (mensajes, audios, llamadas y vídeo), Gmail viene listo de serie y Google Fotos sustituye automáticamente a la galería básica. Además puedes enchufar el cable USB a cualquier ordenador para sacar tus fotos, sin que nadie pueda modificar el sistema ni instalar apps por cable.",
+    a: "Sí. WhatsApp funciona al 100% (mensajes, audios, llamadas y vídeo), Gmail viene listo y puedes usar Google Fotos. Además puedes conectar el cable al ordenador para pasar tus fotos con normalidad.",
   },
   {
     q: "¿Puedo pagar con Bizum, ver mi banco o escuchar Spotify?",
-    a: "Sí. Tenemos una biblioteca de más de 100 apps útiles verificadas en España (CaixaBank, BBVA, Santander, ING, Revolut, Spotify, Renfe, Uber, Cabify, Strava, Chess, ePrex…). Nos dices cuáles usas y llegan preinstaladas o te las enviamos a distancia sin coste.",
+    a: "Sí. Disponemos de más de 100 apps útiles verificadas en España (CaixaBank, BBVA, Santander, ING, Revolut, Spotify, Renfe, Uber, Cabify, Strava, Chess, ePrex…). Nos dices cuáles usas y llegan listas sin coste.",
   },
   {
-    q: "¿Cómo funciona el bloqueo de redes, apuestas y contenido adulto?",
-    a: "Actúa en 3 capas simultáneas imposibles de desactivar desde el móvil: 1) DNS Privado permanente que bloquea más de 3 millones de dominios (redes sociales, apuestas, contenido para adultos, citas, proxies y VPNs); 2) Chrome blindado solo con Google SafeSearch estricto (sin incógnito, sin buscadores alternativos ni visores espejo); 3) Filtro en tiempo real de 1.052 términos en 6 idiomas.",
+    q: "¿Cómo de seguro es el bloqueo de redes, apuestas y contenido para adultos?",
+    a: "Viene integrado de fábrica a nivel de sistema: bloquea redes sociales, casas de apuestas, contenido para adultos y búsquedas inapropiadas sin que el usuario pueda desactivarlo ni desinstalarlo desde el teléfono.",
   },
   {
     q: "¿Y si un día necesito una app nueva o actualizar WhatsApp?",
-    a: "Súper fácil: desde Ajustes del propio teléfono grabas una nota de voz de 10 segundos diciendo qué app necesitas y por qué. Si es una app útil (tu banco, parking, universidad…), la aprobamos y se instala sola en silencio por Wi-Fi sin tocar el móvil. Las actualizaciones de WhatsApp, Spotify y tus apps también llegan solas.",
+    a: "Desde Ajustes del propio móvil grabas una nota de voz de 10 segundos pidiendo la app que necesites y te la enviamos a distancia sin que tengas que configurar nada. Tus apps esenciales también se actualizan solas.",
   },
   {
     q: "¿Qué es el Modo Tinta Electrónica y los 3 modos de escritura?",
-    a: "Desde Ajustes puedes elegir entre Tinta Electrónica Color (tono papel cálido suave para la vista), Tinta Electrónica Blanco y Negro (máximo detox) o pantalla normal. También puedes elegir escribir con el teclado físico T9, teclado táctil en pantalla o dictado por voz.",
+    a: "Desde Ajustes puedes alternar entre Tinta Electrónica Color (papel cálido suave para la vista), Tinta Electrónica Blanco y Negro o pantalla normal, y elegir escribir con teclado físico T9, táctil o dictado por voz.",
   },
   {
     q: "¿Se puede pasar de Modo Abierto a Blindado más adelante?",
-    a: "Sí. Si compras el T1 Abierto (funciona como un Android 14 normal sin filtros), queda preparado por si algún día decides activar el Modo Blindado a distancia sin tener que devolvernos el teléfono.",
-  },
-  {
-    q: "¿Se puede desactivar el bloqueo desde el teléfono?",
-    a: "No, y esa es la clave. El sistema corre como Device Owner en Android 14: bloquea ajustes críticos, depuración USB (ADB), creación de usuarios invitados, instalaciones de APKs y borrado de fábrica. Si algún día decides venderlo o liberarlo, lo desbloqueamos nosotros en remoto.",
+    a: "Sí. Si empiezas con el T1 Abierto (móvil libre y compacto), queda listo para activar el Modo Blindado a distancia si algún día decides dar el paso.",
   },
   {
     q: "¿Cuánto tarda el envío y qué garantía tengo?",
-    a: "Trabajamos bajo pedido preparando y verificando cada unidad a medida con tus apps antes de salir: el plazo estimado de entrega es de 3 a 4 semanas con seguimiento en todo momento. Incluye 2 años de garantía legal en España y 30 días de devolución. Compatible con Movistar, Vodafone, Orange, Yoigo, Digi, Lowi y cualquier operador 4G Dual SIM.",
+    a: "Trabajamos bajo pedido preparando cada unidad a medida con tus apps: el plazo estimado es de 3 a 4 semanas con seguimiento. Incluye 2 años de garantía legal en España y 30 días de devolución. Libre para cualquier operador 4G.",
   },
 ];
 

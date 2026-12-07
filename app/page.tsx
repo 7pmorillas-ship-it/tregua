@@ -16,7 +16,7 @@ const jsonLd = {
   "@type": "Product",
   name: "TREGUA T1",
   description:
-    "Teléfono de teclas con pantalla táctil y Android 14 blindado en 3 capas por Device Owner. Launcher minimalista en modo Tinta Electrónica, WhatsApp, Gmail, Google Maps, Google Fotos, Spotify y banca; redes sociales, apuestas, contenido para adultos y Play Store bloqueados a nivel de sistema.",
+    "Teléfono compacto de teclas con protección integrada de fábrica y modo Tinta Electrónica. WhatsApp, Gmail, Google Maps, Google Fotos, Spotify y banca; redes sociales, apuestas y contenido para adultos bloqueados de raíz.",
   brand: { "@type": "Brand", name: "TREGUA" },
   category: "Teléfonos móviles",
   offers: {

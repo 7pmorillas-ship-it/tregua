@@ -94,12 +94,11 @@ export const APPS: AppEntry[] = [
   { name: "DAZN", status: "bloqueada", note: "Deporte en directo." },
 
   // Navegador y tiendas
-  { name: "Chrome (Seguro)", status: "permitida", note: "Solo Google con SafeSearch estricto + filtro de 1.052 palabras + >3M webs bloqueadas.", aliases: ["google chrome", "chrome"] },
-  { name: "Firefox", status: "bloqueada", note: "Navegador alternativo sin filtro: bloqueado." },
-  { name: "DuckDuckGo", status: "bloqueada", note: "Buscador alternativo sin filtro: bloqueado." },
+  { name: "Búsqueda segura", status: "permitida", note: "Solo búsquedas útiles con filtro activo de protección.", aliases: ["google chrome", "chrome", "google"] },
+  { name: "Navegadores sin filtro", status: "bloqueada", note: "Navegadores alternativos bloqueados.", aliases: ["firefox", "duckduckgo", "opera", "brave"] },
   { name: "Play Store", status: "bloqueada", note: "Bloqueada para impedir instalar apps adictivas.", aliases: ["google play"] },
-  { name: "Bet365 / Apuestas", status: "bloqueada", note: "Más de 390.000 webs de apuestas y casinos bloqueadas en DNS.", aliases: ["codere", "pokerstars", "bwin", "casino", "apuestas"] },
-  { name: "Contenido adulto", status: "bloqueada", note: "Más de 1,7M de webs bloqueadas + filtro de palabras en 6 idiomas.", aliases: ["porno", "onlyfans", "tinder"] },
+  { name: "Bet365 / Apuestas", status: "bloqueada", note: "Casas de apuestas y casinos bloqueados de raíz.", aliases: ["codere", "pokerstars", "bwin", "casino", "apuestas"] },
+  { name: "Contenido para adultos", status: "bloqueada", note: "Bloqueado de raíz en todo el teléfono.", aliases: ["porno", "onlyfans", "tinder"] },
 
   // Juegos
   { name: "Juegos", status: "bloqueada", note: "Ni los instalados ni los de Play Store." },

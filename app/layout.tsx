@@ -18,7 +18,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "TREGUA T1 — El teléfono que no te roba el tiempo",
   description:
-    "Teléfono de teclas con Android 14 blindado en 3 capas. WhatsApp, Gmail, Maps, Google Fotos, Spotify y tu banco funcionan. Redes sociales, apuestas, contenido para adultos y Play Store bloqueados a nivel de sistema. Desde 129 €. Preparación a medida y envío en 3–4 semanas.",
+    "Teléfono compacto de teclas con protección integrada de fábrica. WhatsApp, Gmail, Maps, Google Fotos, Spotify y tu banco funcionan; redes sociales, apuestas y contenido para adultos bloqueados de raíz. Desde 129 €.",
   keywords: [
     "teléfono detox",
     "móvil minimalista",

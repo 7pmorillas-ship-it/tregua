@@ -8,17 +8,17 @@ const VIDEOS = [
     id: "uso",
     kicker: "01 · USO DIARIO REAL",
     title: "Así se siente usarlo",
-    desc: "Inicio minimalista en modo Tinta Electrónica solo con tus apps elegidas, índice A–Z con efecto ola y ajustes limpios.",
+    desc: "Inicio minimalista en modo Tinta Electrónica solo con tus apps elegidas, navegación limpia y ajustes sencillos.",
     src: publicPath("/screens/demo-t1.mp4"),
-    badges: ["Android 14", "Tinta Electrónica", "Solo tus apps"],
+    badges: ["Tinta Electrónica", "Solo tus apps", "Cero distracciones"],
   },
   {
     id: "bloqueo",
     kicker: "02 · PRUEBA REAL DE BLOQUEO",
     title: "Escribimos instagram.com, bet365.es y xxx",
-    desc: "Grabado en directo escribiendo en la barra de Chrome: tanto redes sociales como apuestas o búsquedas adultas quedan bloqueadas al instante.",
+    desc: "Grabado en directo en el teléfono: tanto redes sociales como apuestas o contenido para adultos quedan bloqueados al instante.",
     src: publicPath("/screens/demo-bloqueo.mp4"),
-    badges: ["Instagram bloqueado", "Bet365 bloqueado", "Filtro 1.052 palabras"],
+    badges: ["Instagram bloqueado", "Bet365 bloqueado", "Contenido adulto bloqueado"],
   },
 ];
 
