@@ -74,17 +74,17 @@ export function Configurator() {
                 Elige tu nivel de <span className="text-accent">tregua</span>.
               </>
             }
-            description="Elige cómo prefieres pagarlo: entrada desde 129 € + 1,50 €/mes (máx. 2 años), pago único para siempre (169 €) o Modo Abierto sin filtros (139 €)."
+            description="Elige el T1 físico (desde 129 € + 1,50 €/mes o 169 € pago único) o blinda cualquier Android que ya tengas en casa por 10 € de configuración + 3 €/mes (mín. 1 año)."
           />
         </Reveal>
 
         <Reveal delay={0.04}>
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-line/[0.1] bg-line/[0.03] px-4 py-3">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-              Bajo pedido
+              4 opciones claras
             </span>
             <span className="text-[12.5px] leading-snug text-fg/75">
-              Desde <strong>129 € + 1,50 €/mes</strong> (con <strong>tope de 2 años</strong>: luego es tuyo para siempre) o <strong>169 € pago único</strong>. Cada unidad se prepara a medida con tus apps y se entrega en <strong>3–4 semanas</strong>.
+              Planes mensuales con <strong>mínimo 1 año de permanencia</strong> (en el T1 Plan Café, a los 2 años dejas de pagar y es tuyo para siempre). Envío físico <strong>+4,90 €</strong> (3–4 sem.); <strong>Solo Software</strong> se instala hoy mismo en 10 minutos.
             </span>
           </div>
         </Reveal>
@@ -163,7 +163,7 @@ export function Configurator() {
 
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {[
-                { icon: Truck, title: "Entrega 3–4 semanas", body: "Bajo pedido, configurado a medida." },
+                { icon: Truck, title: "Envío +4,90 € (3–4 sem.)", body: "Solo software: instalación hoy mismo." },
                 { icon: ShieldCheck, title: "2 años de garantía", body: "Y 30 días para devolverlo." },
                 { icon: Check, title: "Sin cuotas obligatorias", body: "El blindaje se renueva si quieres." },
               ].map((item) => (

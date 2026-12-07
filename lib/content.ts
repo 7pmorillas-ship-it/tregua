@@ -2,6 +2,7 @@ export const PRICE_MONTHLY_DEVICE = 129;
 export const PRICE_MONTHLY_FEE = "1,50 €/mes";
 export const PRICE = 169;
 export const PRICE_OPEN = 139;
+export const PRICE_SOFTWARE_ONLY = 10;
 
 export const MODES = [
   {
@@ -12,7 +13,7 @@ export const MODES = [
     price: PRICE_MONTHLY_DEVICE,
     priceSuffix: "+ 1,50 €/mes",
     license:
-      "Menos que un café al mes (1er mes gratis). Tope máximo de 24 meses: a los 2 años dejas de pagar y es tuyo para siempre (0 €/mes).",
+      "Mín. 12 meses de permanencia, máx. 24 meses: a los 2 años dejas de pagar y es tuyo para siempre (0 €/mes). Envío +4,90 €.",
     pitch:
       "Llega solo con las apps que tú nos pidas + escudo de 3 capas (DNS >3M webs, filtro 1.052 palabras) y peticiones por nota de voz.",
     includes: [
@@ -31,14 +32,14 @@ export const MODES = [
     price: PRICE,
     priceSuffix: "pago único",
     license:
-      "129 € el móvil + 40 € licencia perpetua del software. Pagas una sola vez y te olvidas de cuotas desde el primer día.",
+      "129 € el móvil + 40 € licencia perpetua del software. Pagas una sola vez y te olvidas de cuotas desde el primer día. Envío +4,90 €.",
     pitch:
       "Exactamente el mismo blindaje total en 3 capas, solo con las apps que nos pidas, actualizaciones silenciosas y soporte de por vida.",
     includes: [
       "Llega limpio solo con tus apps elegidas + solicitudes por voz",
       "Licencia de software blindado de por vida incluida",
       "Actualizaciones silenciosas de WhatsApp, Spotify y bancos",
-      "Preparación a medida, envío gratis (3–4 sem.) y 2 años de garantía",
+      "Preparación a medida (3–4 sem.) y 2 años de garantía",
     ],
     excludes: ["Cuotas mensuales", "Redes sociales", "Apuestas y porno", "Play Store"],
   },
@@ -50,7 +51,7 @@ export const MODES = [
     price: PRICE_OPEN,
     priceSuffix: "pago único",
     license:
-      "Móvil normal y corriente en tamaño bolsillo (118 g). Si algún día quieres activar el software blindado, lo encendemos a distancia.",
+      "Móvil normal en tamaño bolsillo (118 g). Si algún día quieres activar el software blindado, lo encendemos a distancia. Envío +4,90 €.",
     pitch:
       "Incluso sin software bloqueador, su pantalla compacta de 2,8\" y sus teclas físicas reducen de forma natural tus horas de pantalla y cabe en cualquier bolsillo.",
     includes: [
@@ -60,6 +61,25 @@ export const MODES = [
       "Actualizable a Modo Blindado en remoto si algún día lo quieres",
     ],
     excludes: ["Bloqueo de redes (desactivado)", "Filtro DNS (desactivado)"],
+  },
+  {
+    id: "solo_software",
+    name: "Solo Software · Tu Android actual",
+    short: "Solo Software",
+    tag: "Sin comprar móvil · Ideal padres",
+    price: PRICE_SOFTWARE_ONLY,
+    priceSuffix: "+ 3 €/mes",
+    license:
+      "10 € de configuración inicial (en 10 min por videollamada o presencial) + 3 €/mes (permanencia mín. 12 meses). Sin esperar envíos.",
+    pitch:
+      "Instalamos nuestro sistema Device Owner en cualquier Android que ya tengas. Mucho más fuerte que Family Link: imposible de saltar ni quitar al cumplir 14 años.",
+    includes: [
+      "Mismo bloqueo de 3 capas (DNS >3M webs + Chrome + 1.052 palabras)",
+      "Imposible de burlar (sin modo seguro, sin usuario invitado, sin APKs)",
+      "Launcher minimalista en Modo Tinta Electrónica incluido",
+      "Ideal para padres o para reutilizar un Android viejo hoy mismo",
+    ],
+    excludes: ["Sin esperar envío", "No es Family Link", "Redes y apuestas", "Porno"],
   },
 ] as const;
 
