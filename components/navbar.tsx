@@ -7,10 +7,10 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "#filosofia", label: "Filosofía" },
+  { href: "#video", label: "Vídeos" },
   { href: "#para-quien", label: "Para quién es" },
-  { href: "#especificaciones", label: "Especificaciones" },
-  { href: "#datos", label: "Los datos" },
+  { href: "#talleres", label: "Talleres" },
+  { href: "#especificaciones", label: "Specs" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -70,9 +70,9 @@ export function Navbar() {
           </div>
           <a
             href="#comprar"
-            className="group inline-flex items-center gap-1.5 rounded-full bg-cta px-3.5 py-2 text-[13px] font-semibold text-[#12110D] transition-all hover:brightness-105 sm:px-4"
+            className="group inline-flex items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-[12.5px] font-medium text-bg transition-all hover:bg-cta hover:text-[#12110D] sm:px-4"
           >
-            Comprar<span className="hidden sm:inline">&nbsp;— desde 134 €</span>
+            Ver planes<span className="hidden sm:inline">&nbsp;· desde 129 €</span>
             <ArrowUpRight
               size={14}
               strokeWidth={2.2}
@@ -119,9 +119,9 @@ export function Navbar() {
               <a
                 href="#comprar"
                 onClick={() => setOpen(false)}
-                className="flex-1 rounded-full bg-cta px-4 py-3 text-center text-sm font-semibold text-[#12110D]"
+                className="flex-1 rounded-full bg-fg px-4 py-3 text-center text-sm font-medium text-bg"
               >
-                Comprar T1 — desde 134 €
+                Ver planes · desde 129 €
               </a>
             </div>
           </motion.div>
