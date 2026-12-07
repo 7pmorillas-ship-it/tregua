@@ -1,40 +1,63 @@
-export const PRICE = 139;
-export const PRICE_OPEN = 129;
+export const PRICE_MONTHLY_DEVICE = 109;
+export const PRICE_MONTHLY_FEE = "1,50 €/mes";
+export const PRICE = 149;
+export const PRICE_OPEN = 119;
 
 export const MODES = [
   {
-    id: "blindado",
-    name: "T1 Blindado",
-    short: "Blindado",
-    tag: "Recomendado · 9 de cada 10",
-    price: PRICE,
+    id: "blindado_mensual",
+    name: "T1 Blindado · Plan Café",
+    short: "Blindado (1,50 €/mes)",
+    tag: "Más popular · Entrada baja",
+    price: PRICE_MONTHLY_DEVICE,
+    priceSuffix: "+ 1,50 €/mes",
     license:
-      "Pago único. El bloqueo es de fábrica (Device Owner) y no caduca: cero cuotas ni suscripciones.",
+      "Menos que un café al mes (o 15 €/año · 1er mes gratis). Cancela cuando quieras: si cancelas pasa a Modo Normal.",
     pitch:
-      "Protección real en 3 capas (DNS >3M webs + Chrome seguro + filtro en tiempo real) que no se puede quitar desde el móvil.",
+      "El móvil al mejor precio + escudo en la nube (DNS >3M webs, filtro 1.052 palabras, apps por voz y actualizaciones).",
     includes: [
       "WhatsApp, Gmail, Maps, Google Fotos, Spotify y banca + Bizum",
       "Redes sociales, apuestas, porno y Play Store bloqueados de raíz",
-      "Launcher minimalista en modo Tinta Electrónica (Color o B&N)",
-      "Pide cualquier app útil por nota de voz y te la instalamos a distancia",
+      "Modo Tinta Electrónica (Color o B&N) + 3 modos de teclado",
+      "Pide apps útiles por nota de voz + soporte WhatsApp continuo",
     ],
-    excludes: ["Redes sociales", "Apuestas y porno", "Play Store", "APKs no autorizados"],
+    excludes: ["Redes sociales", "Apuestas y porno", "Play Store", "APKs"],
+  },
+  {
+    id: "blindado",
+    name: "T1 Blindado · Para siempre",
+    short: "Blindado (Pago único)",
+    tag: "Sin cuotas · Ahorras",
+    price: PRICE,
+    priceSuffix: "pago único",
+    license:
+      "109 € el móvil + 40 € licencia perpetua del software. Pagas una sola vez y te olvidas de cuotas para siempre.",
+    pitch:
+      "Exactamente el mismo blindaje total en 3 capas, actualizaciones y solicitudes de apps por voz, con cero cuotas mensuales.",
+    includes: [
+      "Todo lo del Plan Café, sin suscripción ni renovaciones",
+      "Licencia de software blindado de por vida incluida",
+      "Actualizaciones silenciosas de WhatsApp, Spotify y bancos",
+      "Envío 24/48 h gratis en península y 2 años de garantía",
+    ],
+    excludes: ["Cuotas mensuales", "Redes sociales", "Apuestas y porno", "Play Store"],
   },
   {
     id: "abierto",
-    name: "T1 Abierto",
+    name: "T1 Abierto · Modo Normal",
     short: "Abierto",
-    tag: "Modo normal · 10 € menos",
+    tag: "Solo teclas · Sin filtros",
     price: PRICE_OPEN,
+    priceSuffix: "pago único",
     license:
-      "Pago único, igual que el Blindado. Si algún día quieres blindarlo, podemos activarlo a distancia sin enviar el móvil.",
+      "Funciona como un Android 14 normal. Si algún día decides blindarlo, lo activamos a distancia (1,50 €/mes o 40 € único).",
     pitch:
-      "Funciona como un Android 14 normal y corriente con teclado físico, pero queda preparado por si algún día decides activar el modo Blindado.",
+      "Android 14 con teclado físico T9 sin capa de bloqueo, pero listo para activar el Modo Blindado en 1 clic si cambias de idea.",
     includes: [
       "Android 14 con teclas físicas T9, táctil o dictado por voz",
-      "Funciona sin restricciones: Play Store y apps libres",
-      "Conectable al modo Blindado a distancia en 1 clic si cambias de idea",
-      "Sin cuotas, sin renovaciones",
+      "Funciona libre: Play Store y apps sin restricciones",
+      "Actualizable a Modo Blindado a distancia sin enviar el móvil",
+      "Envío 24/48 h gratis en península y 2 años de garantía",
     ],
     excludes: ["Bloqueo de redes (desactivado)", "Filtro DNS (desactivado)"],
   },

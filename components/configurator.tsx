@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 type Status = "idle" | "loading" | "demo" | "error";
 
 export function Configurator() {
-  const [mode, setMode] = useState<ModeId>("blindado");
+  const [mode, setMode] = useState<ModeId>("blindado_mensual");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const selected = MODES.find((m) => m.id === mode) ?? MODES[0];
@@ -74,18 +74,17 @@ export function Configurator() {
                 Elige tu nivel de <span className="text-accent">tregua</span>.
               </>
             }
-            description="Dos formas de comprarlo: con el bloqueo puesto de fábrica o solo con teclas, sin filtros. Es el mismo móvil; cambia lo que trae activado."
+            description="Elige cómo prefieres pagarlo: entrada mínima desde 109 € + 1,50 €/mes (menos que un café), pago único para siempre (149 €) o Modo Abierto sin filtros (119 €)."
           />
         </Reveal>
 
         <Reveal delay={0.04}>
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-line/[0.1] bg-line/[0.03] px-4 py-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg/60">
-              Pago único
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+              Tú eliges
             </span>
             <span className="text-[12.5px] leading-snug text-fg/75">
-              Sin suscripción, sin cuotas y sin renovaciones. Pagas el móvil una
-              vez; el envío y la garantía van incluidos.
+              Desde <strong>109 € + 1,50 €/mes</strong> (1er mes gratis, cancela cuando quieras) o <strong>149 € pago único</strong> sin cuotas de por vida. Envío 24/48 h y 2 años de garantía incluidos.
             </span>
           </div>
         </Reveal>
@@ -129,7 +128,10 @@ export function Configurator() {
                     </div>
 
                     <p className="mt-2 text-[12px] leading-relaxed text-muted">{m.pitch}</p>
-                    <div className="mt-4 font-mono text-[20px] tracking-tight text-fg">{m.price} €</div>
+                    <div className="mt-4 flex items-baseline gap-2">
+                      <span className="font-mono text-[22px] tracking-tight text-fg">{m.price} €</span>
+                      <span className="font-mono text-[11px] text-accent">{m.priceSuffix}</span>
+                    </div>
                     <p className="mt-1.5 text-[10.5px] leading-snug text-muted/80">{m.license}</p>
 
                     <ul className="mt-4 space-y-1.5">

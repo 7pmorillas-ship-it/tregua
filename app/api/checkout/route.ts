@@ -45,7 +45,7 @@ export async function POST(request: Request) {
   body.set("line_items[0][price_data][product_data][name]", `TREGUA T1 · ${modeData.name}`);
   body.set(
     "line_items[0][price_data][product_data][description]",
-    "Teléfono detox con Android 13 blindado. Envío 24/48h desde España.",
+    "Teléfono detox con Android 14 blindado en 3 capas. Envío 24/48h desde España.",
   );
 
   const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {

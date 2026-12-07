@@ -38,7 +38,7 @@ export function Hero() {
               style={{ animationDelay: "150ms" }}
             >
               <a href="#comprar" className="btn-primary group">
-                Comprar desde 129 €
+                Comprar desde 109 €
                 <ArrowDownRight
                   size={16}
                   className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
@@ -57,7 +57,7 @@ export function Hero() {
               className="mt-4 animate-fade-up font-mono text-[10px] uppercase tracking-[0.14em] text-accent"
               style={{ animationDelay: "180ms" }}
             >
-              Pago único · 0 €/mes · 129 € abierto, 139 € blindado
+              109 € + 1,50 €/mes (como un café) · o 149 € pago único para siempre
             </p>
 
             <p

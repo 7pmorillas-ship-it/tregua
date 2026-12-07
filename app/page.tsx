@@ -23,10 +23,10 @@ const jsonLd = {
   category: "Teléfonos móviles",
   offers: {
     "@type": "AggregateOffer",
-    lowPrice: "129.00",
-    highPrice: "139.00",
+    lowPrice: "109.00",
+    highPrice: "149.00",
     priceCurrency: "EUR",
-    offerCount: "2",
+    offerCount: "3",
     availability: "https://schema.org/InStock",
     itemCondition: "https://schema.org/NewCondition",
     url: "https://tregua.es/#comprar",
