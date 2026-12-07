@@ -57,14 +57,18 @@ export const APPS: AppEntry[] = [
   { name: "PayPal", status: "permitida", note: "Pagos online." },
 
   // Trabajo y estudio
-  { name: "Gmail", status: "consulta", note: "Se añade si la necesitas para el banco o el trabajo." },
-  { name: "Outlook", status: "consulta", note: "Igual que el correo: a consultar." },
+  { name: "Gmail", status: "permitida", note: "Viene preinstalado y listo de serie." },
+  { name: "Google Fotos", status: "permitida", note: "Sustituye automáticamente a la galería básica." },
+  { name: "Chess.com", status: "permitida", note: "Ajedrez sin feed ni distracciones." },
+  { name: "ePrex Liturgia", status: "permitida", note: "Lectura diaria y liturgia." },
+  { name: "Strava", status: "permitida", note: "Deporte y carreras." },
+  { name: "Outlook", status: "consulta", note: "Se instala a distancia si la pides por nota de voz." },
   { name: "Slack", status: "consulta", note: "Si curras con él, entra." },
   { name: "Microsoft Teams", status: "consulta", note: "Si curras con él, entra." },
   { name: "Zoom", status: "consulta", note: "Videollamadas de trabajo." },
-  { name: "Google Drive", status: "consulta", note: "Solo para abrir archivos, sin navegador." },
+  { name: "Google Drive", status: "consulta", note: "Para abrir y consultar documentos." },
   { name: "Notion", status: "consulta", note: "Notas y listas." },
-  { name: "Duolingo", status: "consulta", note: "Idiomas: entra sin rachas ni notificaciones." },
+  { name: "Duolingo", status: "consulta", note: "Idiomas sin distracciones." },
 
   // Redes sociales: fuera
   { name: "Instagram", status: "bloqueada", note: "Red social.", aliases: ["insta"] },
@@ -90,13 +94,12 @@ export const APPS: AppEntry[] = [
   { name: "DAZN", status: "bloqueada", note: "Deporte en directo." },
 
   // Navegador y tiendas
-  { name: "Chrome", status: "bloqueada", note: "Navegador libre: es la puerta a todo.", aliases: ["google chrome"] },
-  { name: "Firefox", status: "bloqueada", note: "Igual que Chrome." },
-  { name: "DuckDuckGo", status: "bloqueada", note: "Aunque sea privado, es navegador." },
-  { name: "Play Store", status: "bloqueada", note: "La tienda de apps.", aliases: ["google play"] },
-  { name: "Amazon Shopping", status: "bloqueada", note: "Comprar desde el móvil, fuera." },
-  { name: "Shein", status: "bloqueada", note: "Compra compulsiva." },
-  { name: "Temu", status: "bloqueada", note: "Compra compulsiva." },
+  { name: "Chrome (Seguro)", status: "permitida", note: "Solo Google con SafeSearch estricto + filtro de 1.052 palabras + >3M webs bloqueadas.", aliases: ["google chrome", "chrome"] },
+  { name: "Firefox", status: "bloqueada", note: "Navegador alternativo sin filtro: bloqueado." },
+  { name: "DuckDuckGo", status: "bloqueada", note: "Buscador alternativo sin filtro: bloqueado." },
+  { name: "Play Store", status: "bloqueada", note: "Bloqueada para impedir instalar apps adictivas.", aliases: ["google play"] },
+  { name: "Bet365 / Apuestas", status: "bloqueada", note: "Más de 390.000 webs de apuestas y casinos bloqueadas en DNS.", aliases: ["codere", "pokerstars", "bwin", "casino", "apuestas"] },
+  { name: "Contenido adulto", status: "bloqueada", note: "Más de 1,7M de webs bloqueadas + filtro de palabras en 6 idiomas.", aliases: ["porno", "onlyfans", "tinder"] },
 
   // Juegos
   { name: "Juegos", status: "bloqueada", note: "Ni los instalados ni los de Play Store." },

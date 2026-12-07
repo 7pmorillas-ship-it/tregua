@@ -9,57 +9,57 @@ export const MODES = [
     tag: "Recomendado · 9 de cada 10",
     price: PRICE,
     license:
-      "Pago único. El bloqueo es de fábrica y no caduca: no hay cuotas ni renovaciones.",
+      "Pago único. El bloqueo es de fábrica (Device Owner) y no caduca: cero cuotas ni suscripciones.",
     pitch:
-      "El modo restringido viene activado de fábrica y no se puede quitar desde el propio móvil.",
+      "Protección real en 3 capas (DNS >3M webs + Chrome seguro + filtro en tiempo real) que no se puede quitar desde el móvil.",
     includes: [
-      "WhatsApp, Maps, Spotify y banca",
-      "Redes, YouTube, navegador libre y Play Store bloqueados",
-      "Bloqueo permanente, sin suscripción",
-      "Cambio de lista blanca escribiéndonos",
+      "WhatsApp, Gmail, Maps, Google Fotos, Spotify y banca + Bizum",
+      "Redes sociales, apuestas, porno y Play Store bloqueados de raíz",
+      "Launcher minimalista en modo Tinta Electrónica (Color o B&N)",
+      "Pide cualquier app útil por nota de voz y te la instalamos a distancia",
     ],
-    excludes: ["Redes sociales", "YouTube", "Play Store", "APKs"],
+    excludes: ["Redes sociales", "Apuestas y porno", "Play Store", "APKs no autorizados"],
   },
   {
     id: "abierto",
     name: "T1 Abierto",
     short: "Abierto",
-    tag: "Solo teclas · 10 € menos",
+    tag: "Modo normal · 10 € menos",
     price: PRICE_OPEN,
     license:
-      "Pago único, igual que el Blindado. Aquí el filtro lo pones tú.",
+      "Pago único, igual que el Blindado. Si algún día quieres blindarlo, podemos activarlo a distancia sin enviar el móvil.",
     pitch:
-      "El mismo móvil sin capa de bloqueo. Tú decides qué instalas, como en cualquier Android.",
+      "Funciona como un Android 14 normal y corriente con teclado físico, pero queda preparado por si algún día decides activar el modo Blindado.",
     includes: [
-      "Android 13 de teclas, sin filtros",
-      "WhatsApp, Maps, Spotify y banca",
-      "Puedes instalar lo que quieras, APK incluido",
+      "Android 14 con teclas físicas T9, táctil o dictado por voz",
+      "Funciona sin restricciones: Play Store y apps libres",
+      "Conectable al modo Blindado a distancia en 1 clic si cambias de idea",
       "Sin cuotas, sin renovaciones",
     ],
-    excludes: ["Bloqueo de redes", "Filtro de instalación"],
+    excludes: ["Bloqueo de redes (desactivado)", "Filtro DNS (desactivado)"],
   },
 ] as const;
 
 export type ModeId = (typeof MODES)[number]["id"];
 
 export const ESSENTIALS = [
-  { name: "WhatsApp", detail: "Mensajes, llamadas y vídeo" },
-  { name: "Google Maps", detail: "Navegación y transporte" },
-  { name: "Spotify", detail: "Música y podcasts sin feed" },
-  { name: "Banco + Bizum", detail: "CaixaBank, BBVA, Santander, Revolut…" },
-  { name: "Llamadas y SMS", detail: "Cobertura 4G real" },
-  { name: "Cámara 2 MP", detail: "Fotos sin galería infinita" },
-  { name: "Linterna y reloj", detail: "Lo que de verdad usas a diario" },
-  { name: "Uber / Cabify", detail: "Pide coche, no abras el feed" },
+  { name: "WhatsApp", detail: "Mensajes, llamadas, audios y vídeo" },
+  { name: "Gmail y Google Fotos", detail: "Correo y tus fotos siempre a mano" },
+  { name: "Google Maps", detail: "Navegación, tráfico y transporte" },
+  { name: "Spotify y podcasts", detail: "Música, iVoox y Audible sin feed" },
+  { name: "Banco + Bizum", detail: "CaixaBank, BBVA, Santander, ING, Revolut…" },
+  { name: "Chrome seguro", detail: "Solo Google con SafeSearch estricto y filtro real" },
+  { name: "Tinta Electrónica", detail: "Modo papel cálido (Color o B&N) para descansar la vista" },
+  { name: "Teclado T9, táctil o voz", detail: "Tú eliges cómo escribir en Ajustes" },
 ];
 
 export const BLOCKED = [
-  { name: "Instagram", detail: "Bloqueo por política MDM" },
-  { name: "TikTok", detail: "Bloqueo por política MDM" },
-  { name: "YouTube", detail: "Sin app y sin navegador" },
-  { name: "Chrome / navegador libre", detail: "Solo enlaces de confianza" },
-  { name: "Play Store", detail: "No se puede instalar nada" },
-  { name: "Facebook, X, Twitch", detail: "Fuera de la lista blanca" },
+  { name: "Redes sociales y visores espejo", detail: "Instagram, TikTok, Facebook, X, Reddit, Twitch…" },
+  { name: "Apuestas y casinos online", detail: "Bet365, Codere, PokerStars y >390.000 dominios" },
+  { name: "Contenido adulto y búsquedas +18", detail: ">1,7M webs en DNS + filtro de 1.052 términos en 6 idiomas" },
+  { name: "YouTube y streaming", detail: "Sin app ni web de vídeo infinito" },
+  { name: "Play Store y tiendas de APKs", detail: "Imposible instalar apps fuera de tu lista" },
+  { name: "Buscadores sin filtro y proxies/VPN", detail: "Solo Google seguro; imposible saltarse el bloqueo" },
 ];
 
 export const PROFILES = [
@@ -132,28 +132,28 @@ export const STATS_FOOTNOTE =
   "Medias publicadas en estudios de consumo digital en España (2024–2025). Son estimaciones de terceros, no mediciones propias.";
 
 export const SPECS = [
-  { label: "Pantalla", value: 'IPS 2.8" táctil · 480 × 640', note: "Alto contraste" },
-  { label: "Teclado", value: "T9 físico retroiluminado", note: "Pulsación real" },
-  { label: "Sistema", value: "Android 13 · MDM Device Owner", note: "Capa TREGUA" },
-  { label: "Red", value: "4G LTE · Dual SIM", note: "Nano-SIM" },
-  { label: "Batería", value: "1.800 mAh extraíble", note: "Hasta 5 días en uso ligero" },
-  { label: "Carga", value: "USB-C", note: "Cable incluido" },
-  { label: "Cámara", value: "2 MP trasera", note: "Con flash / linterna" },
+  { label: "Pantalla", value: 'IPS 2.8" táctil · 480 × 640', note: "Modo Tinta Electrónica Color / B&N" },
+  { label: "Teclado", value: "T9 físico retroiluminado", note: "T9, táctil o dictado por voz" },
+  { label: "Sistema", value: "Android 14 · MDM Device Owner", note: "Launcher minimalista Niagara" },
+  { label: "Seguridad", value: "3 capas: DNS >3M + Chrome + Filtro", note: "1.052 términos en 6 idiomas" },
+  { label: "Red", value: "4G LTE · Dual SIM · Wi-Fi", note: "Nano-SIM libre" },
+  { label: "Batería", value: "1.800 mAh extraíble", note: "Optimizada (3-5 días uso ligero)" },
+  { label: "Carga y fotos", value: "USB-C (fotos al PC sí, ADB no)", note: "Cable incluido" },
+  { label: "Cámara", value: "2 MP trasera con flash", note: "Compatible con Google Fotos" },
   { label: "Memoria", value: "3 GB RAM · 32 GB + microSD", note: "Hasta 128 GB" },
-  { label: "Extras", value: "Jack 3,5 mm · Bluetooth 4.2 · GPS", note: "FM y manos libres" },
-  { label: "Peso", value: "118 g", note: "Cuerpo negro mate" },
+  { label: "Extras", value: "Jack 3,5 mm · Bluetooth · GPS", note: "Manos libres y Modo Descanso" },
 ];
 
 export const COMPARISON = {
   columns: ["Smartphone normal", "Dumbphone antiguo", "TREGUA T1"],
   rows: [
-    { label: "WhatsApp", values: ["Sí", "No o fatal", "Sí, nativo"] },
-    { label: "Google Maps", values: ["Sí", "No", "Sí, con navegación"] },
-    { label: "Spotify", values: ["Sí", "No", "Sí"] },
-    { label: "Banca / Bizum", values: ["Sí", "No", "Sí"] },
-    { label: "Redes sociales", values: ["Sí (el problema)", "No", "Bloqueadas de raíz"] },
-    { label: "Navegador libre", values: ["Sí", "No", "Restringido"] },
-    { label: "Instalar apps", values: ["Todo", "Nada", "Solo lista blanca"] },
+    { label: "WhatsApp y Gmail", values: ["Sí", "No o fatal", "Sí, nativos"] },
+    { label: "Google Maps y Fotos", values: ["Sí", "No", "Sí, completos"] },
+    { label: "Spotify y Banca / Bizum", values: ["Sí", "No", "Sí"] },
+    { label: "Modo Tinta Electrónica", values: ["No", "No", "Sí (Color o B&N)"] },
+    { label: "Redes, apuestas y porno", values: ["Sí (el problema)", "No", "Bloqueo 3 capas (>3M webs)"] },
+    { label: "Búsquedas en Google", values: ["Sin filtro", "No", "Solo Google seguro + filtro"] },
+    { label: "Instalar apps nuevas", values: ["Todo", "Nada", "Por nota de voz a distancia"] },
     { label: "Batería real", values: ["1 día", "5-7 días", "3-5 días"] },
     { label: "Se puede saltar el bloqueo", values: ["—", "—", "No, es Device Owner"] },
   ],
@@ -161,36 +161,36 @@ export const COMPARISON = {
 
 export const FAQS = [
   {
-    q: "¿Funciona WhatsApp y WhatsApp Web?",
-    a: "Sí. WhatsApp está preinstalado y verificado, con notificaciones, llamadas y vídeo. WhatsApp Web y Escritorio funcionan sin problema: el teléfono se vincula como cualquier otro Android. Lo que no podrás hacer es abrir enlaces externos desde el navegador integrado más allá de la lista de dominios permitidos.",
+    q: "¿Funciona WhatsApp, Gmail y Google Fotos?",
+    a: "Sí. WhatsApp funciona al 100% (mensajes, audios, llamadas y vídeo), Gmail viene listo de serie y Google Fotos sustituye automáticamente a la galería básica. Además puedes enchufar el cable USB a cualquier ordenador para sacar tus fotos, sin que nadie pueda modificar el sistema ni instalar apps por cable.",
   },
   {
-    q: "¿Puedo pagar con Bizum y ver mi banco?",
-    a: "Sí. En el T1 Blindado están permitidas las apps de banca españolas más habituales (CaixaBank, BBVA, Santander, Sabadell, Bankinter, Revolut, N26…) y Bizum funciona dentro de ellas. Nos escribes antes de enviar el pedido y añadimos tu app a la lista blanca sin coste.",
+    q: "¿Puedo pagar con Bizum, ver mi banco o escuchar Spotify?",
+    a: "Sí. Tenemos una biblioteca de más de 100 apps útiles verificadas en España (CaixaBank, BBVA, Santander, ING, Revolut, Spotify, Renfe, Uber, Cabify, Strava, Chess, ePrex…). Nos dices cuáles usas y llegan preinstaladas o te las enviamos a distancia sin coste.",
   },
   {
-    q: "¿Se puede desactivar el bloqueo fácilmente?",
-    a: "No, y eso es el producto. El bloqueo se aplica como Device Owner: no aparece en Ajustes, no se puede desinstalar y un restablecimiento de fábrica no lo elimina (vuelve a aplicarse al arrancar). Si algún día decides venderlo o desbloquearlo, lo hacemos nosotros con un código de liberación y tu factura de compra.",
+    q: "¿Cómo funciona el bloqueo de redes, apuestas y contenido adulto?",
+    a: "Actúa en 3 capas simultáneas imposibles de desactivar desde el móvil: 1) DNS Privado permanente que bloquea más de 3 millones de dominios (redes sociales, apuestas, porno, citas, proxies y VPNs); 2) Chrome blindado solo con Google SafeSearch estricto (sin incógnito, sin buscadores alternativos ni visores espejo); 3) Filtro en tiempo real de 1.052 palabras explícitas en 6 idiomas.",
   },
   {
-    q: "¿Y si necesito instalar una app puntual del trabajo o la universidad?",
-    a: "Tienes dos vías: la app entra en la lista blanca de fábrica si la pides antes del envío, o pides una ventana temporal de instalación (24 h, con contraseña) para instalar y configurar lo que necesites. Pasado ese tiempo, la política vuelve a bloquear todo.",
+    q: "¿Y si un día necesito una app nueva o actualizar WhatsApp?",
+    a: "Súper fácil: desde Ajustes del propio teléfono grabas una nota de voz de 10 segundos diciendo qué app necesitas y por qué. Si es una app útil (tu banco, parking, universidad…), la aprobamos y se instala sola en silencio por Wi-Fi sin tocar el móvil. Las actualizaciones de WhatsApp, Spotify y tus apps también llegan solas.",
   },
   {
-    q: "¿Cuánto tarda el envío y desde dónde?",
-    a: "Enviamos desde España en 24/48 h laborables con seguimiento. Envío gratuito en península; Baleares, Canarias, Ceuta y Melilla según tarifa de transportista. Llega listo para meter tu SIM: si la pides con el kit, lo configuramos nosotros antes de salir.",
+    q: "¿Qué es el Modo Tinta Electrónica y los 3 modos de escritura?",
+    a: "Desde Ajustes puedes elegir entre Tinta Electrónica Color (tono papel cálido suave para la vista), Tinta Electrónica Blanco y Negro (máximo detox) o pantalla normal. También puedes elegir escribir con el teclado físico T9, teclado táctil en pantalla o dictado por voz.",
   },
   {
-    q: "¿Qué garantía tengo?",
-    a: "Dos años de garantía legal en España y 30 días de devolución sin preguntas (el teléfono se restablece y se vuelve a bloquear en fábrica). El soporte lo lleva una persona real por WhatsApp, en horario de Madrid.",
+    q: "¿Se puede pasar de Modo Abierto a Blindado más adelante?",
+    a: "Sí. Si compras el T1 Abierto (funciona como un Android 14 normal sin filtros), queda preparado por si algún día decides activar el Modo Blindado a distancia sin tener que devolvernos el teléfono.",
   },
   {
-    q: "¿La batería aguanta de verdad?",
-    a: "Con uso normal (WhatsApp, algo de Maps y música) aguanta 3-5 días. Es extraíble: puedes llevar una segunda y cambiarla en 10 segundos. La carga es USB-C y tarda unas 2 h.",
+    q: "¿Se puede desactivar el bloqueo desde el teléfono?",
+    a: "No, y esa es la clave. El sistema corre como Device Owner en Android 14: bloquea ajustes críticos, depuración USB (ADB), creación de usuarios invitados, instalaciones de APKs y borrado de fábrica. Si algún día decides venderlo o liberarlo, lo desbloqueamos nosotros en remoto.",
   },
   {
-    q: "¿Puedo usar mi número y mi tarifa actual?",
-    a: "Sí. Es dual SIM, compatible con Movistar, Vodafone, Orange, Yoigo, Digi, Lowi y cualquier OMV en 4G. No hay bloqueo de operador. Si vienes de un iPhone, tu WhatsApp se migra con el traslado de cuenta normal.",
+    q: "¿Cuánto tarda el envío y qué garantía tengo?",
+    a: "Enviamos desde España en 24/48 h laborables con 2 años de garantía legal y 30 días de devolución. Compatible con Movistar, Vodafone, Orange, Yoigo, Digi, Lowi y cualquier operador 4G Dual SIM.",
   },
 ];
 

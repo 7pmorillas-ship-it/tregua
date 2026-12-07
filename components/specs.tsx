@@ -79,7 +79,7 @@ export function Specs() {
               <div className="flex items-center gap-2.5 border-t border-accent/15 bg-accent/[0.05] px-5 py-3">
                 <Lock size={12} className="text-accent" />
                 <p className="font-mono text-[9px] leading-relaxed tracking-[0.08em] text-accent/90">
-                  BLOQUEO DEVICE OWNER INABILABLE · SE APLICA AL ARRANCAR
+                  BLOQUEO DEVICE OWNER · 3 CAPAS (DNS &gt;3M + CHROME + FILTRO EN TIEMPO REAL)
                 </p>
               </div>
             </div>

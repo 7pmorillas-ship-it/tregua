@@ -1,6 +1,6 @@
 import { ArrowDownRight, MessageCircle, Truck } from "lucide-react";
 import { RealPhoto } from "@/components/photo";
-import { ProductPhotoSlot } from "@/components/product-photo-slot";
+import { publicPath } from "@/lib/photos";
 
 const STATS = [
   { value: "−3 h 12 min", label: "de pantalla al día" },
@@ -72,10 +72,22 @@ export function Hero() {
 
           {/* Dispositivo */}
           <div className="relative mx-auto w-full max-w-[400px] lg:justify-self-end">
-            <div className="relative mx-auto w-[252px] animate-fade-up sm:w-[288px]">
+            <div className="relative mx-auto w-[260px] animate-fade-up sm:w-[292px]">
               <RealPhoto
                 name="hero"
-                fallback={<ProductPhotoSlot label="Foto real del TREGUA T1" filename="hero.jpg" className="min-h-[420px]" />}
+                fallback={
+                  <div className="rounded-[28px] border-[6px] border-[#1f242b] bg-[#14171c] p-2 shadow-2xl">
+                    <div className="mx-auto mb-2 h-1 w-12 rounded-full bg-white/15" />
+                    <div className="overflow-hidden rounded-[18px] bg-[#F4F2EA]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={publicPath("/screens/home-eink.png")}
+                        alt="Captura real del inicio minimalista en modo Tinta Electrónica"
+                        className="block w-full h-auto"
+                      />
+                    </div>
+                  </div>
+                }
               />
             </div>
           </div>

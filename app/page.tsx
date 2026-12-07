@@ -18,7 +18,7 @@ const jsonLd = {
   "@type": "Product",
   name: "TREGUA T1",
   description:
-    "Teléfono de teclas con pantalla táctil y Android 13 blindado por MDM. WhatsApp, Google Maps, Spotify y banca funcionan; redes sociales, navegador libre y Play Store están bloqueados a nivel de sistema.",
+    "Teléfono de teclas con pantalla táctil y Android 14 blindado en 3 capas por Device Owner. Launcher minimalista en modo Tinta Electrónica, WhatsApp, Gmail, Google Maps, Google Fotos, Spotify y banca; redes sociales, apuestas, porno y Play Store bloqueados a nivel de sistema.",
   brand: { "@type": "Brand", name: "TREGUA" },
   category: "Teléfonos móviles",
   offers: {
