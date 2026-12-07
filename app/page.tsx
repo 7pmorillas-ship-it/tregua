@@ -3,6 +3,7 @@ import { Hero } from "@/components/hero";
 import { AppChecker } from "@/components/app-checker";
 import { Life } from "@/components/life";
 import { Profiles } from "@/components/profiles";
+import { Talks } from "@/components/talks";
 import { Specs } from "@/components/specs";
 import { Configurator } from "@/components/configurator";
 import { Faq } from "@/components/faq";
@@ -54,6 +55,7 @@ export default function Home() {
           <AppChecker />
         </div>
         <Profiles />
+        <Talks />
         <Specs />
         <Configurator />
         <Faq />

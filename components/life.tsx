@@ -14,10 +14,8 @@ export function Life() {
           <h2 className="max-w-[22ch] text-[clamp(28px,4.6vw,48px)] font-medium leading-[1] tracking-[-0.03em] text-fg">
             El móvil no te quita el tiempo. Te lo cambia por otra cosa.
           </h2>
-          <p className="mt-6 max-w-[52ch] text-[15px] leading-relaxed text-fg/75">
-            Cuatro horas y doce minutos al día. Sesenta y un días al año. No es
-            una cifra nuestra: es la media que se mide en España desde hace
-            años, y casi nadie sabe decir en qué se le ha ido la tarde.
+          <p className="mt-4 max-w-[46ch] text-[14.5px] leading-relaxed text-fg/75">
+            Cuatro horas al día mirando una pantalla. Dos meses enteros cada año.
           </p>
 
           <dl className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
