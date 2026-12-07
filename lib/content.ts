@@ -1,7 +1,7 @@
-export const PRICE_MONTHLY_DEVICE = 109;
+export const PRICE_MONTHLY_DEVICE = 129;
 export const PRICE_MONTHLY_FEE = "1,50 €/mes";
-export const PRICE = 149;
-export const PRICE_OPEN = 119;
+export const PRICE = 169;
+export const PRICE_OPEN = 139;
 
 export const MODES = [
   {
@@ -31,14 +31,14 @@ export const MODES = [
     price: PRICE,
     priceSuffix: "pago único",
     license:
-      "109 € el móvil + 40 € licencia perpetua del software. Pagas una sola vez y te olvidas de cuotas desde el primer día.",
+      "129 € el móvil + 40 € licencia perpetua del software. Pagas una sola vez y te olvidas de cuotas desde el primer día.",
     pitch:
       "Exactamente el mismo blindaje total en 3 capas, solo con las apps que nos pidas, actualizaciones silenciosas y soporte de por vida.",
     includes: [
       "Llega limpio solo con tus apps elegidas + solicitudes por voz",
       "Licencia de software blindado de por vida incluida",
       "Actualizaciones silenciosas de WhatsApp, Spotify y bancos",
-      "Envío 24/48 h gratis en península y 2 años de garantía",
+      "Preparación a medida, envío gratis (3–4 sem.) y 2 años de garantía",
     ],
     excludes: ["Cuotas mensuales", "Redes sociales", "Apuestas y porno", "Play Store"],
   },
@@ -213,7 +213,7 @@ export const FAQS = [
   },
   {
     q: "¿Cuánto tarda el envío y qué garantía tengo?",
-    a: "Enviamos desde España en 24/48 h laborables con 2 años de garantía legal y 30 días de devolución. Compatible con Movistar, Vodafone, Orange, Yoigo, Digi, Lowi y cualquier operador 4G Dual SIM.",
+    a: "Trabajamos bajo pedido preparando y verificando cada unidad a medida con tus apps antes de salir: el plazo estimado de entrega es de 3 a 4 semanas con seguimiento en todo momento. Incluye 2 años de garantía legal en España y 30 días de devolución. Compatible con Movistar, Vodafone, Orange, Yoigo, Digi, Lowi y cualquier operador 4G Dual SIM.",
   },
 ];
 

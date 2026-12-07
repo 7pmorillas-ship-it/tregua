@@ -20,11 +20,11 @@ const jsonLd = {
   category: "Teléfonos móviles",
   offers: {
     "@type": "AggregateOffer",
-    lowPrice: "109.00",
-    highPrice: "149.00",
+    lowPrice: "129.00",
+    highPrice: "169.00",
     priceCurrency: "EUR",
     offerCount: "3",
-    availability: "https://schema.org/InStock",
+    availability: "https://schema.org/PreOrder",
     itemCondition: "https://schema.org/NewCondition",
     url: "https://tregua.es/#comprar",
     shippingDetails: {
@@ -32,7 +32,7 @@ const jsonLd = {
       shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "EUR" },
       deliveryTime: {
         "@type": "ShippingDeliveryTime",
-        transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" },
+        transitTime: { "@type": "QuantitativeValue", minValue: 21, maxValue: 30, unitCode: "DAY" },
       },
     },
   },
