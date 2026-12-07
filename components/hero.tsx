@@ -57,7 +57,7 @@ export function Hero() {
               className="mt-4 animate-fade-up font-mono text-[10px] uppercase tracking-[0.14em] text-accent"
               style={{ animationDelay: "180ms" }}
             >
-              109 € + 1,50 €/mes (como un café) · o 149 € pago único para siempre
+              109 € + 1,50 €/mes (máx. 2 años, luego gratis) · o 149 € pago único
             </p>
 
             <p

@@ -84,7 +84,7 @@ export function Configurator() {
               Tú eliges
             </span>
             <span className="text-[12.5px] leading-snug text-fg/75">
-              Desde <strong>109 € + 1,50 €/mes</strong> (1er mes gratis, cancela cuando quieras) o <strong>149 € pago único</strong> sin cuotas de por vida. Envío 24/48 h y 2 años de garantía incluidos.
+              Desde <strong>109 € + 1,50 €/mes</strong> (con <strong>tope de 2 años</strong>: después dejas de pagar y es tuyo para siempre) o <strong>149 € pago único</strong>. Llega limpio, solo con las apps que tú nos pidas.
             </span>
           </div>
         </Reveal>
