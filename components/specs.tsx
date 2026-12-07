@@ -72,23 +72,21 @@ export function Specs() {
           />
         </Reveal>
 
-        {/* Resumen visual rápido */}
+        {/* Resumen arquitectónico sin cajas */}
         <Reveal delay={0.04}>
-          <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 border-y border-line/15 lg:grid-cols-4 lg:divide-x lg:divide-line/15">
             {HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.value}
-                  className="rounded-2xl border border-line/[0.08] bg-card px-4 py-4 transition-colors hover:border-line/20"
+                  className="py-6 pr-4 lg:px-6 lg:first:pl-0"
                 >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                    <Icon size={15} />
-                  </span>
-                  <div className="mt-3 font-mono text-[17px] font-medium tracking-tight text-fg">
+                  <Icon size={15} className="text-accent" />
+                  <div className="mt-3 font-mono text-[22px] font-medium tracking-tight text-fg">
                     {item.value}
                   </div>
-                  <div className="mt-0.5 text-[11.5px] text-muted">{item.label}</div>
+                  <div className="mt-1 text-[12px] text-muted">{item.label}</div>
                 </div>
               );
             })}

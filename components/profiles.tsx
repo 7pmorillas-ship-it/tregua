@@ -53,12 +53,12 @@ export function Profiles() {
           />
         </Reveal>
 
-        {/* Tabs */}
+        {/* Tabs con línea editorial */}
         <div className="mt-10">
           <div
             role="tablist"
             aria-label="Perfiles de usuario"
-            className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0"
+            className="no-scrollbar -mx-5 flex gap-8 overflow-x-auto border-b border-line/12 px-5 sm:mx-0 sm:px-0"
           >
             {PROFILES.map((p, i) => (
               <button
@@ -70,65 +70,53 @@ export function Profiles() {
                   setShowMore(false);
                 }}
                 className={cn(
-                  "relative shrink-0 rounded-full border px-4 py-2.5 text-left transition-colors",
-                  i === active
-                    ? "border-transparent text-bg"
-                    : "border-line/10 text-muted hover:border-line/25 hover:text-fg",
+                  "relative shrink-0 pb-3.5 text-left transition-colors",
+                  i === active ? "text-fg" : "text-muted hover:text-fg",
                 )}
               >
+                <span className="flex items-baseline gap-2">
+                  <span className="font-mono text-[9.5px] tracking-[0.14em] opacity-55">
+                    0{i + 1}
+                  </span>
+                  <span className="text-[14px] font-medium">{p.title}</span>
+                </span>
                 {i === active ? (
                   <motion.span
-                    layoutId="profile-pill"
-                    className="absolute inset-0 rounded-full bg-fg"
+                    layoutId="profile-underline"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent"
                     transition={{ type: "spring", stiffness: 420, damping: 36 }}
                   />
                 ) : null}
-                <span className="relative flex items-baseline gap-2">
-                  <span className="font-mono text-[9px] tracking-[0.12em] opacity-60">
-                    {p.kicker}
-                  </span>
-                  <span className="text-[13px] font-medium">{p.title}</span>
-                </span>
               </button>
             ))}
           </div>
 
-          <div className="mt-4">
+          <div className="mt-10">
             <AnimatePresence mode="wait">
               <motion.div
                 key={profile.id}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                className="card-surface relative overflow-hidden p-6 sm:p-9"
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               >
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,77,0,0.08),transparent_65%)]"
-                />
-                <div className="grid items-center gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+                <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
                   <div>
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-line/10 bg-line/[0.03] text-accent">
-                        <Icon size={17} strokeWidth={1.6} />
-                      </span>
-                      <div>
-                        <div className="mono-label">{profile.kicker}</div>
-                        <h3 className="text-xl font-medium tracking-tight">{profile.title}</h3>
-                      </div>
+                    <div className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+                      <Icon size={14} strokeWidth={1.7} />
+                      <span>{profile.kicker}</span>
                     </div>
 
-                    <p className="mt-5 text-[17px] font-medium leading-snug tracking-tight text-fg sm:text-[19px]">
+                    <h3 className="mt-3 text-[26px] font-medium leading-[1.12] tracking-[-0.025em] text-fg sm:text-[32px]">
                       {profile.subtitle}
-                    </p>
+                    </h3>
 
-                    <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                    <div className="mt-6 flex flex-wrap items-center gap-3">
                       <button
                         type="button"
                         onClick={() => setShowMore((prev) => !prev)}
                         aria-expanded={showMore}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-line/15 bg-line/[0.03] px-3.5 py-2 font-mono text-[10px] tracking-[0.06em] text-fg/80 transition-colors hover:border-accent/50 hover:text-accent"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line/20 px-4 py-2 font-mono text-[10px] tracking-[0.08em] text-fg/85 transition-colors hover:border-fg hover:text-fg"
                       >
                         {showMore ? "Ocultar detalles" : "Ver en la práctica"}
                         <ChevronDown
@@ -138,7 +126,7 @@ export function Profiles() {
                       </button>
                       <a
                         href="#comprar"
-                        className="inline-flex items-center rounded-full border border-accent/40 bg-accent/10 px-3.5 py-2 font-mono text-[10px] tracking-[0.06em] text-accent transition-colors hover:bg-accent hover:text-[#0A0A0B]"
+                        className="inline-flex items-center font-mono text-[10.5px] uppercase tracking-[0.12em] text-accent underline decoration-accent/35 underline-offset-4 transition-colors hover:decoration-accent"
                       >
                         Ver plan recomendado →
                       </a>
@@ -153,12 +141,12 @@ export function Profiles() {
                           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                           className="overflow-hidden"
                         >
-                          <div className="mt-5 border-t border-line/[0.08] pt-4">
-                            <p className="text-[13.5px] leading-relaxed text-muted">{profile.body}</p>
-                            <ul className="mt-3.5 space-y-2">
+                          <div className="mt-6 border-t border-line/12 pt-5">
+                            <p className="text-[14px] leading-relaxed text-muted">{profile.body}</p>
+                            <ul className="mt-4 space-y-2.5">
                               {profile.bullets.map((bullet) => (
-                                <li key={bullet} className="flex gap-2.5 text-[12.5px] leading-relaxed text-fg/80">
-                                  <Check size={13} className="mt-0.5 shrink-0 text-signal" />
+                                <li key={bullet} className="flex gap-2.5 text-[13px] leading-relaxed text-fg/85">
+                                  <Check size={14} className="mt-0.5 shrink-0 text-signal" />
                                   {bullet}
                                 </li>
                               ))}
@@ -171,13 +159,13 @@ export function Profiles() {
 
                   <div>
                     {PROFILE_IMAGES[profile.id] ? (
-                      <figure className="overflow-hidden rounded-xl border border-line/[0.07] bg-line/[0.025]">
+                      <figure className="overflow-hidden">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={PROFILE_IMAGES[profile.id].src}
                           alt={PROFILE_IMAGES[profile.id].alt}
                           loading="lazy"
-                          className="h-48 w-full object-cover sm:h-56"
+                          className="aspect-[16/10] w-full rounded-sm object-cover grayscale-[10%] contrast-[1.03]"
                         />
                       </figure>
                     ) : null}

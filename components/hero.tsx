@@ -10,10 +10,11 @@ export function Hero() {
           TELÉFONO DETOX · ESPAÑA
         </div>
 
-        <h1 className="mt-6 animate-fade-up text-balance text-[42px] font-semibold leading-[0.98] tracking-tightest sm:text-[56px] lg:text-[72px] xl:text-[82px]">
+        <h1 className="mt-6 animate-fade-up text-balance text-[44px] font-medium leading-[0.96] tracking-tightest sm:text-[60px] lg:text-[76px] xl:text-[88px]">
           Recupera tu
           <br />
-          tiempo<span className="text-accent">.</span>
+          <span className="font-serif italic font-normal text-accent">tiempo</span>
+          <span className="text-accent">.</span>
         </h1>
 
         <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[1fr_0.92fr] lg:items-center lg:gap-8">

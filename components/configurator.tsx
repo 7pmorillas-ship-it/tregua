@@ -79,17 +79,22 @@ export function Configurator() {
             kicker="Comprar"
             title={
               <>
-                Elige tu nivel de <span className="text-accent">tregua</span>.
+                Elige tu nivel de{" "}
+                <span className="font-serif italic font-normal text-accent">tregua</span>.
               </>
             }
-            description="Elige el T1 físico o blinda cualquier Android que ya tengas. Pulsa «Ver qué incluye» en cada plan para ver todos los detalles."
+            description="Elige el T1 físico o blinda tu propio Android. Pulsa «Detalles +» en cualquier opción para ver todo lo que incluye."
           />
         </Reveal>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-[1fr_390px] lg:items-start lg:gap-6">
-          {/* Modos */}
+        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_380px] lg:items-start lg:gap-12">
+          {/* Selector estilo Apple / editorial */}
           <Reveal>
-            <div role="radiogroup" aria-label="Modo de configuración" className="grid gap-3 sm:grid-cols-2">
+            <div
+              role="radiogroup"
+              aria-label="Modo de configuración"
+              className="divide-y divide-line/12 border-y border-line/12"
+            >
               {MODES.map((m) => {
                 const active = m.id === mode;
                 return (
@@ -110,54 +115,52 @@ export function Configurator() {
                       }
                     }}
                     className={cn(
-                      "relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left transition-all duration-300",
-                      active
-                        ? "border-accent/60 bg-accent/[0.05] shadow-[0_0_60px_-30px_rgba(255,77,0,0.8)]"
-                        : "border-line/[0.08] bg-card hover:border-line/20",
+                      "group relative flex cursor-pointer items-center justify-between gap-4 py-6 pl-4 pr-3 transition-colors duration-200 sm:pl-5",
+                      active ? "bg-accent/[0.045]" : "hover:bg-line/[0.025]",
                     )}
                   >
-                    <div>
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <div className="mono-label">{m.tag}</div>
-                          <div className="mt-1 text-[16px] font-medium tracking-tight">{m.name}</div>
-                        </div>
-                        <span
-                          className={cn(
-                            "mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
-                            active ? "border-accent bg-accent" : "border-line/25",
-                          )}
-                        >
-                          {active ? <span className="h-1.5 w-1.5 rounded-full bg-[#0A0A0B]" /> : null}
+                    {/* Indicador lateral activo */}
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "absolute bottom-3 left-0 top-3 w-[3px] rounded-full transition-opacity duration-200",
+                        active ? "bg-accent opacity-100" : "opacity-0",
+                      )}
+                    />
+
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-accent">
+                          {m.tag}
                         </span>
                       </div>
-
-                      <div className="mt-4 flex items-baseline gap-2">
-                        <span className="font-mono text-[26px] tracking-tight text-fg">
-                          {String(m.price).replace(".", ",")} €
-                        </span>
-                        <span className="font-mono text-[11px] text-accent">{m.priceSuffix}</span>
+                      <div className="mt-1 text-[18px] font-medium tracking-tight text-fg sm:text-[20px]">
+                        {m.name}
                       </div>
-                    </div>
-
-                    <div className="mt-5">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           setDetailId(m.id);
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-line/15 bg-line/[0.03] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.06em] text-fg/80 transition-colors hover:border-accent/50 hover:text-accent"
+                        className="mt-2 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted underline decoration-line/25 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                       >
                         Ver detalles +
                       </button>
+                    </div>
+
+                    <div className="shrink-0 text-right">
+                      <div className="font-mono text-[24px] tracking-tight text-fg sm:text-[28px]">
+                        {String(m.price).replace(".", ",")} €
+                      </div>
+                      <div className="font-mono text-[10.5px] text-muted">{m.priceSuffix}</div>
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] text-muted">
+            <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-[10px] text-muted">
               <span className="inline-flex items-center gap-1.5">
                 <Truck size={11} /> Envío +4,90 € (3–4 sem.)
               </span>
@@ -170,55 +173,54 @@ export function Configurator() {
             </p>
           </Reveal>
 
-          {/* Resumen */}
+          {/* Dock de resumen oscuro de alto contraste */}
           <Reveal delay={0.08}>
-            <div className="card-surface overflow-hidden lg:sticky lg:top-28">
-              <div className="border-b border-line/[0.07] px-5 py-3">
-                <span className="font-mono text-[9px] tracking-[0.16em] text-muted">
-                  RESUMEN DEL PEDIDO
+            <div className="overflow-hidden rounded-2xl bg-[#141413] text-[#F6F4EE] shadow-[0_30px_80px_-35px_rgba(0,0,0,0.45)] lg:sticky lg:top-28">
+              <div className="border-b border-white/10 px-6 py-3.5">
+                <span className="font-mono text-[9.5px] tracking-[0.18em] text-white/50">
+                  TU SELECCIÓN
                 </span>
               </div>
 
-              <div className="px-5 py-5">
+              <div className="px-6 py-6">
                 <div className="flex items-center gap-4">
-                  <div className="relative h-[70px] w-[44px] shrink-0 rounded-[7px] border border-white/15 bg-[#0a0a0b] p-1 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.9)]">
-                    <div className="h-[34px] rounded-[2px] bg-[#131317] ring-1 ring-white/5" />
+                  <div className="relative h-[68px] w-[42px] shrink-0 rounded-[7px] border border-white/15 bg-[#09090a] p-1">
+                    <div className="h-[32px] rounded-[2px] bg-[#18181b] ring-1 ring-white/5" />
                     <div className="mt-1 grid grid-cols-3 gap-[2px]">
                       {Array.from({ length: 9 }).map((_, i) => (
-                        <span key={i} className="h-[5px] rounded-[1px] bg-white/10" />
+                        <span key={i} className="h-[5px] rounded-[1px] bg-white/15" />
                       ))}
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[14px] font-medium">
+                    <div className="text-[14.5px] font-medium text-white">
                       {isSoftwareOnly ? "Protección TREGUA · Tu Android" : "TREGUA T1 · Negro mate"}
                     </div>
-                    <div className="mt-0.5 font-mono text-[9px] tracking-[0.08em] text-muted">
+                    <div className="mt-0.5 font-mono text-[9.5px] tracking-[0.1em] text-white/55">
                       {selected.name.toUpperCase()}
                     </div>
-                    <div className="mt-1 font-mono text-[9px] text-accent/90">
+                    <div className="mt-1 font-mono text-[9.5px] text-cta">
                       {selected.priceSuffix}
                     </div>
                   </div>
-                  <div className="ml-auto font-mono text-[15px]">
-                    {String(selected.price).replace(".", ",")} €
-                  </div>
                 </div>
 
-                <div className="mt-5 space-y-2 border-t border-line/[0.07] pt-4 text-[12px]">
-                  <div className="flex justify-between text-muted">
+                <div className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-[12.5px]">
+                  <div className="flex justify-between text-white/60">
                     <span>{isSoftwareOnly ? "Activación digital" : "Envío península (3–4 sem.)"}</span>
-                    <span className={isSoftwareOnly ? "text-signal" : "text-fg/80"}>
+                    <span className={isSoftwareOnly ? "text-emerald-400" : "text-white/85"}>
                       {isSoftwareOnly ? "0 € · Hoy" : "+4,90 €"}
                     </span>
                   </div>
-                  <div className="flex justify-between text-muted">
+                  <div className="flex justify-between text-white/60">
                     <span>IVA incluido</span>
                     <span>21 %</span>
                   </div>
-                  <div className="flex items-baseline justify-between pt-2 text-fg">
-                    <span className="text-[13px]">{isSoftwareOnly ? "Primera cuota" : "Total hoy"}</span>
-                    <span className="font-mono text-[20px] tracking-tight">{totalFormatted} €</span>
+                  <div className="flex items-baseline justify-between pt-3 text-white">
+                    <span className="text-[13px] text-white/80">
+                      {isSoftwareOnly ? "Primera cuota" : "Total hoy"}
+                    </span>
+                    <span className="font-mono text-[24px] tracking-tight">{totalFormatted} €</span>
                   </div>
                 </div>
 
@@ -226,7 +228,7 @@ export function Configurator() {
                   type="button"
                   onClick={checkout}
                   disabled={status === "loading"}
-                  className="btn-primary mt-5 w-full disabled:cursor-not-allowed disabled:opacity-70"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-cta px-6 py-3.5 text-[13.5px] font-semibold text-[#12110D] transition-all duration-300 hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {status === "loading" ? (
                     <>
@@ -239,36 +241,36 @@ export function Configurator() {
                   )}
                 </button>
 
-                <p className="mt-2.5 flex items-center justify-center gap-1.5 font-mono text-[8.5px] tracking-[0.06em] text-muted/60">
+                <p className="mt-3 flex items-center justify-center gap-1.5 font-mono text-[8.5px] tracking-[0.08em] text-white/45">
                   <Lock size={9} /> PAGO SEGURO · TARJETA, BIZUM Y APPLE PAY
                 </p>
 
                 {status === "demo" ? (
-                  <div className="mt-4 rounded-lg border border-accent/30 bg-accent/[0.06] px-3 py-2.5">
-                    <div className="flex items-center gap-1.5 font-mono text-[9px] tracking-[0.12em] text-accent">
+                  <div className="mt-4 rounded-lg border border-cta/35 bg-cta/10 px-3 py-2.5">
+                    <div className="flex items-center gap-1.5 font-mono text-[9px] tracking-[0.12em] text-cta">
                       <AlertCircle size={11} /> MODO DEMO
                     </div>
-                    <p className="mt-1 text-[10.5px] leading-relaxed text-muted">{message}</p>
+                    <p className="mt-1 text-[10.5px] leading-relaxed text-white/70">{message}</p>
                   </div>
                 ) : null}
 
                 {status === "error" ? (
-                  <div className="mt-4 rounded-lg border border-red-500/30 bg-red-500/[0.06] px-3 py-2.5">
+                  <div className="mt-4 rounded-lg border border-red-500/35 bg-red-500/10 px-3 py-2.5">
                     <div className="flex items-center gap-1.5 font-mono text-[9px] tracking-[0.12em] text-red-400">
                       <AlertCircle size={11} /> ERROR
                     </div>
-                    <p className="mt-1 text-[10.5px] leading-relaxed text-muted">{message}</p>
+                    <p className="mt-1 text-[10.5px] leading-relaxed text-white/70">{message}</p>
                   </div>
                 ) : null}
               </div>
 
               {!isSoftwareOnly ? (
-                <div className="border-t border-line/[0.07] bg-line/[0.025] px-5 py-3.5">
+                <div className="border-t border-white/10 bg-white/[0.03] px-6 py-3.5">
                   <button
                     type="button"
                     onClick={() => setShowBox((prev) => !prev)}
                     aria-expanded={showBox}
-                    className="flex w-full items-center justify-between font-mono text-[9.5px] tracking-[0.12em] text-muted transition-colors hover:text-fg"
+                    className="flex w-full items-center justify-between font-mono text-[9.5px] tracking-[0.12em] text-white/60 transition-colors hover:text-white"
                   >
                     <span className="inline-flex items-center gap-1.5">
                       <Package size={11} /> QUÉ VIENE EN LA CAJA
@@ -288,8 +290,8 @@ export function Configurator() {
                         className="mt-2.5 space-y-1.5 overflow-hidden"
                       >
                         {INCLUDED_IN_BOX.map((item) => (
-                          <li key={item} className="flex gap-2 text-[11px] text-muted">
-                            <Check size={11} className="mt-0.5 shrink-0 text-signal/80" />
+                          <li key={item} className="flex gap-2 text-[11px] text-white/65">
+                            <Check size={11} className="mt-0.5 shrink-0 text-emerald-400" />
                             {item}
                           </li>
                         ))}

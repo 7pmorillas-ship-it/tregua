@@ -22,28 +22,38 @@ const VIDEOS = [
 
 export function VideoPlaceholder() {
   return (
-    <section id="video" className="shell scroll-mt-24 py-14 sm:py-20">
-      <Reveal>
-        <div className="overflow-hidden rounded-[26px] border border-line/10 bg-[#191817] p-6 text-[#fff8ef] sm:p-10">
-          <div className="mb-8 max-w-[46ch]">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-              [ VÍDEOS REALES ]
+    <section
+      id="video"
+      className="relative scroll-mt-24 bg-[#121211] py-20 text-[#F6F4EE] sm:py-28"
+    >
+      <div className="shell">
+        <Reveal>
+          <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-8 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-cta">
+                [ VÍDEOS REALES ]
+              </p>
+              <h2 className="mt-3 text-[clamp(30px,4.5vw,50px)] font-medium leading-[1] tracking-[-0.03em]">
+                Míralo funcionar.{" "}
+                <span className="font-serif italic font-normal text-white/60">
+                  Y míralo bloquear.
+                </span>
+              </h2>
+            </div>
+            <p className="max-w-[30ch] text-[13px] leading-relaxed text-white/50">
+              Grabaciones directas del teléfono real, sin edición ni trucos.
             </p>
-            <h2 className="mt-2.5 text-[clamp(26px,4vw,42px)] font-medium leading-[1.02] tracking-[-0.03em]">
-              Míralo funcionar. Y míralo bloquear.
-            </h2>
           </div>
+        </Reveal>
 
-          <div className="grid gap-6 lg:grid-cols-2">
-            {VIDEOS.map((v) => (
-              <div
-                key={v.id}
-                className="grid items-center gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:grid-cols-[184px_1fr]"
-              >
-                <div className="mx-auto w-[180px]">
-                  <div className="rounded-[22px] border-[4px] border-[#2d3139] bg-[#0e1014] p-1.5 shadow-2xl">
+        <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-12">
+          {VIDEOS.map((v, idx) => (
+            <Reveal key={v.id} delay={idx * 0.08}>
+              <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:gap-8 sm:text-left">
+                <div className="w-[186px] shrink-0">
+                  <div className="rounded-[24px] border-[4px] border-white/15 bg-[#09090a] p-1.5 shadow-[0_30px_80px_-25px_rgba(0,0,0,0.95)]">
                     <div className="mx-auto mb-1.5 h-1 w-8 rounded-full bg-white/15" />
-                    <div className="overflow-hidden rounded-[13px] bg-[#F4F2EA]">
+                    <div className="overflow-hidden rounded-[15px] bg-[#F4F2EA]">
                       <video
                         src={v.src}
                         poster={publicPath("/screens/home-eink.png")}
@@ -58,22 +68,22 @@ export function VideoPlaceholder() {
                   </div>
                 </div>
 
-                <div>
-                  <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-accent">
+                <div className="mt-6 sm:mt-0">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cta">
                     {v.kicker}
                   </p>
-                  <h3 className="mt-2 text-[19px] font-medium leading-tight tracking-tight">
+                  <h3 className="mt-2.5 text-[22px] font-medium leading-tight tracking-tight text-white">
                     {v.title}
                   </h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-white/65">
+                  <p className="mt-2.5 max-w-[30ch] text-[13.5px] leading-relaxed text-white/55">
                     {v.desc}
                   </p>
                 </div>
               </div>
-            ))}
-          </div>
+            </Reveal>
+          ))}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

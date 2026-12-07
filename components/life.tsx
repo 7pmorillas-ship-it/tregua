@@ -4,21 +4,24 @@ import { Reveal } from "@/components/reveal";
 
 export function Life() {
   return (
-    <section id="datos" className="shell scroll-mt-24 py-14 sm:py-20">
-      <div className="grid items-center gap-10 md:grid-cols-12">
+    <section id="datos" className="shell scroll-mt-24 py-20 sm:py-28">
+      <div className="grid items-end gap-12 md:grid-cols-12">
         <Reveal className="md:col-span-7">
           <p className="mono-label text-accent">[ EL COSTE INVISIBLE ]</p>
-          <h2 className="mt-3 max-w-[20ch] text-[clamp(28px,4.4vw,46px)] font-medium leading-[1.02] tracking-[-0.03em] text-fg">
-            El móvil no te quita el tiempo. Te lo cambia por otra cosa.
+          <h2 className="mt-4 max-w-[18ch] text-[clamp(32px,4.8vw,54px)] font-medium leading-[1] tracking-[-0.035em] text-fg">
+            El móvil no te quita el tiempo.{" "}
+            <span className="font-serif italic font-normal text-muted">
+              Te lo cambia por otra cosa.
+            </span>
           </h2>
 
-          <dl className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <dl className="mt-12 grid grid-cols-3 gap-6 border-t border-line/15 pt-7">
             {STATS.map((stat) => (
-              <div key={stat.label} className="rounded-2xl border border-line/10 bg-card px-4 py-4">
-                <dd className="font-mono text-[clamp(26px,3.4vw,38px)] leading-none tracking-[-0.04em] text-accent">
+              <div key={stat.label}>
+                <dd className="font-mono text-[clamp(26px,3.6vw,44px)] leading-none tracking-[-0.04em] text-fg">
                   {stat.value}
                 </dd>
-                <dt className="mt-2.5 text-[12px] leading-snug text-fg/75">
+                <dt className="mt-3 text-[12px] leading-snug text-muted">
                   {stat.label}
                 </dt>
               </div>
@@ -27,12 +30,12 @@ export function Life() {
         </Reveal>
 
         <Reveal className="md:col-span-5" delay={0.06}>
-          <figure className="overflow-hidden rounded-2xl border border-line/10">
+          <figure className="overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={publicPath("/photos/abuela-ventana.jpg")}
               alt="Una mujer mayor mira la pantalla de su teléfono junto a una ventana"
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[4/3] w-full rounded-sm object-cover grayscale-[15%] contrast-[1.03]"
               loading="lazy"
             />
           </figure>
