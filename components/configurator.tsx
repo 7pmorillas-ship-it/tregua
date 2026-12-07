@@ -74,7 +74,7 @@ export function Configurator() {
                 Elige tu nivel de <span className="text-accent">tregua</span>.
               </>
             }
-            description="Elige el T1 físico (desde 129 € + 1,50 €/mes o 169 € pago único) o blinda cualquier Android que ya tengas en casa por 10 € de configuración + 3 €/mes (mín. 1 año)."
+            description="Elige el T1 físico (desde 129 € + 1,50 €/mes o 169 € pago único) o blinda cualquier Android que ya tengas en casa por 4,99 €/mes con 0 € de alta (mín. 1 año)."
           />
         </Reveal>
 

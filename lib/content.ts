@@ -2,7 +2,7 @@ export const PRICE_MONTHLY_DEVICE = 129;
 export const PRICE_MONTHLY_FEE = "1,50 €/mes";
 export const PRICE = 169;
 export const PRICE_OPEN = 139;
-export const PRICE_SOFTWARE_ONLY = 10;
+export const PRICE_SOFTWARE_ONLY = 4.99;
 
 export const MODES = [
   {
@@ -66,20 +66,20 @@ export const MODES = [
     id: "solo_software",
     name: "Solo Software · Tu Android actual",
     short: "Solo Software",
-    tag: "Sin comprar móvil · Ideal padres",
+    tag: "0 € de alta · Instalación hoy",
     price: PRICE_SOFTWARE_ONLY,
-    priceSuffix: "+ 3 €/mes",
+    priceSuffix: "/mes",
     license:
-      "10 € de configuración inicial (en 10 min por videollamada o presencial) + 3 €/mes (permanencia mín. 12 meses). Sin esperar envíos.",
+      "Configuración incluida (en 10 min por videollamada o presencial). Permanencia mínima de 12 meses. Sin comprar móvil ni esperar envíos.",
     pitch:
-      "Instalamos nuestro sistema Device Owner en cualquier Android que ya tengas. Mucho más fuerte que Family Link: imposible de saltar ni quitar al cumplir 14 años.",
+      "Instalamos nuestro sistema blindado Device Owner en cualquier Android que ya tengas en casa: bloqueo profesional a nivel de sistema, imposible de desactivar desde el móvil.",
     includes: [
       "Mismo bloqueo de 3 capas (DNS >3M webs + Chrome + 1.052 palabras)",
       "Imposible de burlar (sin modo seguro, sin usuario invitado, sin APKs)",
       "Launcher minimalista en Modo Tinta Electrónica incluido",
-      "Ideal para padres o para reutilizar un Android viejo hoy mismo",
+      "Ideal para padres o para reutilizar un Android que ya tengas",
     ],
-    excludes: ["Sin esperar envío", "No es Family Link", "Redes y apuestas", "Porno"],
+    excludes: ["0 € de alta", "Sin esperar envío", "Redes y apuestas", "Contenido adulto"],
   },
 ] as const;
 

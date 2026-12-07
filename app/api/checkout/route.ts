@@ -14,7 +14,7 @@ export async function POST(request: Request) {
   }
 
   const modeData = MODES.find((m) => m.id === mode) ?? MODES[0];
-  const priceCents = modeData.price * 100;
+  const priceCents = Math.round(modeData.price * 100);
   const secret = process.env.STRIPE_SECRET_KEY;
 
   // Sin clave configurada: la UI muestra el aviso de modo demo en lugar de romperse.
