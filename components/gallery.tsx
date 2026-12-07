@@ -127,6 +127,39 @@ export function Gallery() {
           </div>
         </Reveal>
       </div>
+
+      {/* Tira visual con las 4 pantallas reales visibles a la vez */}
+      <Reveal delay={0.12}>
+        <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {REAL_SCREENS.map((s, idx) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => setActive(idx)}
+              className={cn(
+                "group overflow-hidden rounded-2xl border p-2.5 text-left transition-all",
+                idx === active
+                  ? "border-accent bg-accent/[0.04]"
+                  : "border-line/10 bg-surface hover:border-line/25",
+              )}
+            >
+              <div className="overflow-hidden rounded-xl border border-line/10 bg-[#F4F2EA]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={s.src}
+                  alt={s.title}
+                  loading="lazy"
+                  className="block h-auto w-full transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-accent">
+                0{idx + 1} · {s.tab}
+              </p>
+              <p className="mt-0.5 text-[12px] font-medium text-fg">{s.title}</p>
+            </button>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }
