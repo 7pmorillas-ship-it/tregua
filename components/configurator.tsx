@@ -80,7 +80,7 @@ export function Configurator() {
             title={
               <>
                 Elige tu nivel de{" "}
-                <span className="font-serif italic font-normal text-accent">tregua</span>.
+                <span className="font-serif italic font-normal text-accent">pausa</span>.
               </>
             }
             description="Elige el T1 físico o blinda tu propio Android. Pulsa «Detalles +» en cualquier opción para ver todo lo que incluye."
@@ -194,7 +194,7 @@ export function Configurator() {
                   </div>
                   <div className="min-w-0">
                     <div className="text-[14.5px] font-medium text-white">
-                      {isSoftwareOnly ? "Protección TREGUA · Tu Android" : "TREGUA T1 · Negro mate"}
+                      {isSoftwareOnly ? "Protección enpausa · Tu Android" : "enpausa T1 · Negro mate"}
                     </div>
                     <div className="mt-0.5 font-mono text-[9.5px] tracking-[0.1em] text-white/55">
                       {selected.name.toUpperCase()}

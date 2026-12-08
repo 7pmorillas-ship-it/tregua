@@ -24,7 +24,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TREGUA T1 — El teléfono que no te roba el tiempo",
+  title: "enpausa T1 — El teléfono que no te roba el tiempo",
   description:
     "Teléfono compacto de teclas con protección integrada de fábrica. WhatsApp, Gmail, Maps, Google Fotos, Spotify y tu banco funcionan; redes sociales, apuestas y contenido para adultos bloqueados de raíz. Desde 129 €.",
   keywords: [
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     "Android MDM",
   ],
   openGraph: {
-    title: "TREGUA T1 — Todo lo que necesitas. Nada que te robe el tiempo.",
+    title: "enpausa T1 — Todo lo que necesitas. Nada que te robe el tiempo.",
     description:
       "WhatsApp, Maps, Spotify y banca. Sin Instagram, sin TikTok, sin navegador libre. Bloqueado a nivel de sistema, no con fuerza de voluntad.",
     type: "website",

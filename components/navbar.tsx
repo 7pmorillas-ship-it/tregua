@@ -43,9 +43,13 @@ export function Navbar() {
             : "border-transparent bg-bg/40 backdrop-blur-md",
         )}
       >
-        <a href="#top" className="group flex items-center gap-2.5 pl-1" aria-label="TREGUA, inicio">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_2px_rgba(255,77,0,0.6)]" />
-          <span className="text-[13px] font-semibold tracking-[0.28em] text-fg">TREGUA</span>
+        <a href="#top" className="group flex items-center gap-2.5 pl-1" aria-label="enpausa, inicio">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true" className="shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <rect width="32" height="32" rx="8" className="fill-fg" />
+            <rect x="9.5" y="8" width="4.5" height="16" rx="2.25" className="fill-bg" />
+            <rect x="18" y="8" width="4.5" height="16" rx="2.25" fill="#FF4D00" />
+          </svg>
+          <span className="text-[14px] font-semibold tracking-[0.18em] text-fg">enpausa</span>
           <span className="rounded border border-line/15 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-muted">
             T1
           </span>

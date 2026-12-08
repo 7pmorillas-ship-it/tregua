@@ -1,4 +1,4 @@
-export const PRICE_MONTHLY_DEVICE = 129;
+﻿export const PRICE_MONTHLY_DEVICE = 129;
 export const PRICE_MONTHLY_FEE = "1,50 €/mes";
 export const PRICE = 169;
 export const PRICE_OPEN = 139;
@@ -174,7 +174,7 @@ export const STATS_FOOTNOTE =
 export const SPECS = [
   { label: "Pantalla", value: 'IPS 2.8" táctil · 480 × 640', note: "Modo Tinta Electrónica Color / B&N" },
   { label: "Teclado", value: "T9 físico retroiluminado", note: "T9, táctil o dictado por voz" },
-  { label: "Sistema", value: "Interfaz minimalista TREGUA", note: "Protección integrada de fábrica" },
+  { label: "Sistema", value: "Interfaz minimalista enpausa", note: "Protección integrada de fábrica" },
   { label: "Seguridad", value: "Bloqueo total de distracciones", note: "Redes, apuestas y adultos fuera" },
   { label: "Red", value: "4G LTE · Dual SIM · Wi-Fi", note: "Libre para cualquier operador" },
   { label: "Batería", value: "1.800 mAh extraíble", note: "3–5 días en uso ligero" },
@@ -185,7 +185,7 @@ export const SPECS = [
 ];
 
 export const COMPARISON = {
-  columns: ["Smartphone normal", "Dumbphone antiguo", "TREGUA T1"],
+  columns: ["Smartphone normal", "Dumbphone antiguo", "enpausa T1"],
   rows: [
     { label: "WhatsApp y Gmail", values: ["Sí", "No o fatal", "Sí, nativos"] },
     { label: "Google Maps y Fotos", values: ["Sí", "No", "Sí, completos"] },

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -219,7 +219,7 @@ export function Specs() {
                                 : "text-muted/70",
                             )}
                           >
-                            {i === 2 ? "TREGUA T1" : col}
+                            {i === 2 ? "enpausa T1" : col}
                           </th>
                         ))}
                       </tr>

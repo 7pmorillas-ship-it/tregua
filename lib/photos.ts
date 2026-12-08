@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Fotos reales del producto.
  *
  * Deja los archivos en /public/render/ (frente.jpg, trasera.jpg, angulo.jpg…)
@@ -17,19 +17,19 @@ export const publicPath = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH
 export const PHOTOS: Record<string, Photo> = {
   hero: {
     src: null,
-    alt: "TREGUA T1 visto de tres cuartos sobre fondo claro",
+    alt: "enpausa T1 visto de tres cuartos sobre fondo claro",
   },
   front: {
     src: publicPath("/screens/apps-az.png"),
-    alt: "Captura real de la lista alfabética A-Z en TREGUA T1",
+    alt: "Captura real de la lista alfabética A-Z en enpausa T1",
   },
   back: {
     src: null,
-    alt: "Tapa trasera de TREGUA T1 con cámara de 2 MP y altavoz",
+    alt: "Tapa trasera de enpausa T1 con cámara de 2 MP y altavoz",
   },
   keypad: {
     src: null,
-    alt: "Detalle del teclado T9 retroiluminado de TREGUA T1",
+    alt: "Detalle del teclado T9 retroiluminado de enpausa T1",
   },
   screen: {
     src: publicPath("/screens/home-eink.png"),
@@ -61,6 +61,6 @@ export const PHOTOS: Record<string, Photo> = {
   },
   cafe: {
     src: null,
-    alt: "TREGUA T1 sobre una mesa de cafetería",
+    alt: "enpausa T1 sobre una mesa de cafetería",
   },
 };

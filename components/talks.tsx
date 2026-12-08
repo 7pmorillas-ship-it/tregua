@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -12,28 +12,28 @@ const AUDIENCES = [
     short: "Primer móvil sin peleas en casa.",
     body: "Cómo dar el primer móvil sin miedo, establecer acuerdos claros y acompañar sin tener que vigilar cada hora.",
     icon: Users,
-    msg: "Hola TREGUA, me interesa un taller de bienestar digital para padres y familias",
+    msg: "Hola enpausa, me interesa un taller de bienestar digital para padres y familias",
   },
   {
     title: "Colegios y AMPAs",
     short: "Sesiones prácticas de 10 a 16 años.",
     body: "Charlas dinámicas para familias y alumnos con demostración real de cómo funciona la economía de la atención.",
     icon: GraduationCap,
-    msg: "Hola TREGUA, me interesa un taller de bienestar digital para un colegio o AMPA",
+    msg: "Hola enpausa, me interesa un taller de bienestar digital para un colegio o AMPA",
   },
   {
     title: "Asociaciones y jóvenes",
     short: "Parroquias, clubes y monitores.",
     body: "Talleres cercanos y sin sermones para grupos juveniles, clubes deportivos y equipos de tiempo libre.",
     icon: HeartHandshake,
-    msg: "Hola TREGUA, me interesa un taller de bienestar digital para una asociación o grupo juvenil",
+    msg: "Hola enpausa, me interesa un taller de bienestar digital para una asociación o grupo juvenil",
   },
   {
     title: "Empresas y equipos",
     short: "Foco profundo y desconexión real.",
     body: "Herramientas prácticas para reducir interrupciones, recuperar bloques de concentración y descansar de verdad.",
     icon: Building2,
-    msg: "Hola TREGUA, me interesa un taller de bienestar digital para nuestra empresa",
+    msg: "Hola enpausa, me interesa un taller de bienestar digital para nuestra empresa",
   },
 ];
 

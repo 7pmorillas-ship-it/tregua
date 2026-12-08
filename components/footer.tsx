@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 
 const COLUMNS = [
@@ -45,7 +45,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_2px_rgba(255,77,0,0.6)]" />
-              <span className="text-[13px] font-semibold tracking-[0.28em]">TREGUA</span>
+              <span className="text-[13px] font-semibold tracking-[0.28em]">enpausa</span>
               <span className="rounded border border-line/15 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-muted">
                 T1
               </span>
@@ -71,11 +71,11 @@ export function Footer() {
                 />
               </a>
               <a
-                href="mailto:hola@tregua.es"
+                href="mailto:hola@enpausa.es"
                 className="group inline-flex items-center gap-2 text-[12.5px] text-fg/80 transition-colors hover:text-accent"
               >
                 <Mail size={13} />
-                hola@tregua.es
+                hola@enpausa.es
                 <ArrowUpRight
                   size={11}
                   className="opacity-0 transition-opacity group-hover:opacity-100"
@@ -107,10 +107,10 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-line/[0.07] py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[9px] tracking-[0.1em] text-muted/50">
-            © 2026 TREGUA · COMERCIALIZADO DESDE ESPAÑA · PRECIOS CON IVA
+            © 2026 enpausa · COMERCIALIZADO DESDE ESPAÑA · PRECIOS CON IVA
           </p>
           <p className="font-mono text-[9px] tracking-[0.1em] text-muted/40">
-            TREGUA T1 · Comercializado desde España · 2026
+            enpausa T1 · Comercializado desde España · 2026
           </p>
         </div>
       </div>
@@ -121,7 +121,7 @@ export function Footer() {
         className="pointer-events-none select-none overflow-hidden pb-2 text-center"
       >
         <span className="block translate-y-[24%] bg-gradient-to-b from-line/[0.07] to-transparent bg-clip-text text-[18vw] font-semibold leading-none tracking-tighter text-transparent">
-          TREGUA
+          enpausa
         </span>
       </div>
     </footer>

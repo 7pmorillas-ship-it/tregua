@@ -14,10 +14,10 @@ import { VideoPlaceholder } from "@/components/video-placeholder";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "TREGUA T1",
+  name: "enpausa T1",
   description:
     "Teléfono compacto de teclas con protección integrada de fábrica y modo Tinta Electrónica. WhatsApp, Gmail, Google Maps, Google Fotos, Spotify y banca; redes sociales, apuestas y contenido para adultos bloqueados de raíz.",
-  brand: { "@type": "Brand", name: "TREGUA" },
+  brand: { "@type": "Brand", name: "enpausa" },
   category: "Teléfonos móviles",
   offers: {
     "@type": "AggregateOffer",
@@ -27,7 +27,7 @@ const jsonLd = {
     offerCount: "3",
     availability: "https://schema.org/PreOrder",
     itemCondition: "https://schema.org/NewCondition",
-    url: "https://tregua.es/#comprar",
+    url: "https://enpausa.es/#comprar",
     shippingDetails: {
       "@type": "OfferShippingDetails",
       shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "EUR" },
